@@ -1,0 +1,1756 @@
+[
+ {
+  "id": "triads",
+  "名": "四种三和弦",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop",
+   "film",
+   "jazz"
+  ],
+  "说明": "根音上叠大三（大）、小三（小）加纯五度，小三加减五（减），大三加增五（增）。大小写定大小，o 减，+ 增",
+  "何时": "任何和声写作；减、增和弦只作过渡，不作停留处",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | vi | viio/3 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | 6 - - - | 7 - - - | 1' - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "missing_third"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "sevenths",
+  "名": "六种七和弦",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop",
+   "film",
+   "jazz"
+  ],
+  "说明": "大七 Imaj7、属七 V7、小七 ii7、半减 viiø7、减七 viio7、小大七 imaj7。七音是不协和音，都要下行",
+  "何时": "古典里七和弦集中在下属和属；爵士、流行可以停在七和弦上",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | ii7 | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | 4 - - - | 4 - - - | 3 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "seventh_resolution"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "rn_quality7",
+  "名": "I7 与 Imaj7",
+  "类": "规则",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "罗马数字后裸写 7 是小七度：I7、IV7 是属七性质。大调一、四级的自然七和弦写 Imaj7、IVmaj7",
+  "何时": "I7 只在真去 IV 时用，等于 V7/IV",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | IVmaj7 | V | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 3 - - - | 2 - - - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "rn_major_quality7"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 15 章"
+ },
+ {
+  "id": "inversions",
+  "名": "转位的写法",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop",
+   "film",
+   "jazz"
+  ],
+  "说明": "第一转位写 I/3，第二转位写 I64 或 I/5；七和弦写 V65、V43、V42 或 V7/3、V7/5、V7/7。裸写 I6 会报错，加六和弦写 Iadd6",
+  "何时": "让低音成为有方向的旋律；原位留给终止和重点",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:5\")\ns.chords(\"A\", \"I | V7/5 | I/3 | V | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 4 - - - | 5 - - - | 2 - - - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "bass_symbol_mismatch"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "omit_tones",
+  "名": "哪些音可以省",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "原位三和弦、原位属七可省五音；三音和七音不能省；转位和弦、减七、半减七要奏全。原位 V7 省五音时重复根音",
+  "何时": "V7–I 两个和弦里通常一个省五音，另一个完整",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:2\")\ns.chords(\"A\", \"V7 | I\")\nfor n, r, g in ((\"S\", \"lead\", \"B4 | C5\"), (\"A\", \"counter\", \"F4 | E4\"),\n                (\"T\", \"counter\", \"G3 | G3\"), (\"B\", \"bass\", \"G2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "missing_third",
+   "incomplete_inversion"
+  ],
+  "源": "AP Music Theory 2025 评分标准"
+ },
+ {
+  "id": "minor_forms",
+  "名": "小调的六、七级",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic"
+  ],
+  "说明": "6、7 默认是自然小调的 b6、b7。上行到主音用 #6 #7，下行用 7 6；V、viio 里的导音写 #7",
+  "何时": "旋律在 V、V7 上碰到七级一律写 #7；和弦是 v、VII 时才用 7",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"A minor\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"i | IV | V7 | i\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | #6 - - - | #7 - - - | 1' - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "subtonic_over_dominant"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 4 章"
+ },
+ {
+  "id": "minor_ii",
+  "名": "小调二级是减三和弦",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic"
+  ],
+  "说明": "小调的二级写 iio、iiø7，减三和弦用第一转位 iio/3、iiø65。写 ii 会带出升六级，是多利亚的颜色",
+  "何时": "终止前的下属；想要多利亚就把调写成 dorian",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"A minor\", tempo=72, form=\"A:4\")\ns.chords(\"A\", \"i | iio/3 | V | i\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 | B4 | B4 | A4\"), (\"A\", \"counter\", \"A4 | F4 | E4 | E4\"),\n                (\"T\", \"counter\", \"E4 | D4 | G#3 | C4\"), (\"B\", \"bass\", \"A2 | D3 | E3 | A2\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "rn_minor_supertonic",
+   "root_position_viio"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 4 章"
+ },
+ {
+  "id": "minor_seven",
+  "名": "小调的 VII 与 V",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "VII 是自然七级上的大三和弦，多半当 III 的属用（VII–III）；V 含升七级，去 i。两者根音差小三度，别混用",
+  "何时": "要收回主调用 V；要转去关系大调用 VII 或 VII7",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"A minor\", tempo=84, form=\"A:5\")\ns.chords(\"A\", \"i | VII | III | V7 | i\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | 7 - - - | 5 - - - | #7 - - - | 1' - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "minor_v_cadence"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 7 章"
+ },
+ {
+  "id": "aug_mediant",
+  "名": "增三和弦 III+ 与 V+",
+  "类": "概念",
+  "语汇": [
+   "romantic"
+  ],
+  "说明": "III+ 由和声小调的升七级带出，实际多作 i 或 V 的装饰；V+ 的升五音再上行半音到主和弦三音",
+  "何时": "经过性：5–#5–6 或 V–V+–I 的半音线，不停留",
+  "写法": "s = Song(\"t\", idiom=\"romantic\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | V | V7#5 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 2 - - - | #2 - - - | 3 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "doubled_altered"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 26 章"
+ },
+ {
+  "id": "picardy",
+  "名": "皮卡迪三度",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "film"
+  ],
+  "说明": "小调乐曲最后的主和弦升成大三和弦，写 I",
+  "何时": "庄重或释然的结尾；只在全曲最后用才有效",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"A minor\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"iv | V | I\")\nfor n, r, g in ((\"S\", \"lead\", \"D5 | B4 | A4\"), (\"A\", \"counter\", \"A4 | G#4 | E4\"),\n                (\"T\", \"counter\", \"F4 | E4 | C#4\"), (\"B\", \"bass\", \"D3 | E3 | A3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "v9",
+  "名": "属九和弦",
+  "类": "概念",
+  "语汇": [
+   "romantic",
+   "classical"
+  ],
+  "说明": "大调 V9（九音是 6），小调或借用 V7b9（九音是 b6）。四声部省五音；九音与七音一样下行级进",
+  "何时": "把 V 说得更满；九音放在离根音一个九度以上的上声部",
+  "写法": "s = Song(\"t\", idiom=\"romantic\", key=\"C major\", tempo=84, form=\"A:3\")\ns.chords(\"A\", \"I | V9 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 6 - - - | 5 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "seventh_resolution"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 26 章"
+ },
+ {
+  "id": "v13",
+  "名": "属十一、十三和弦",
+  "类": "概念",
+  "语汇": [
+   "romantic",
+   "pop",
+   "film"
+  ],
+  "说明": "V13 用根、三、七、十三音，省五、九、十一；V11 去掉三音，常写 V7sus4 或 IV/V。十三音 3 常直接落到 1",
+  "何时": "晚期浪漫与流行的终止；四度要先 sus 再到三音",
+  "写法": "s = Song(\"t\", idiom=\"pop\", key=\"C major\", tempo=84, form=\"A:3\")\ns.chords(\"A\", \"ii7 | V13 | Imaj9\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"4 - - - | 3 - - - | 2 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 26 章"
+ },
+ {
+  "id": "altered_v",
+  "名": "属增五与属减五",
+  "类": "概念",
+  "语汇": [
+   "romantic",
+   "film"
+  ],
+  "说明": "V7#5 的 #5（#2）上行到 3；V7b5 的 b5（b2）下行到 1，与法国增六同构",
+  "何时": "半音线需要时；在大调最清楚，小调的 #2 就是 b3",
+  "写法": "s = Song(\"t\", idiom=\"romantic\", key=\"C major\", tempo=84, form=\"A:3\")\ns.chords(\"A\", \"I | V7#5 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | #2 - - - | 3 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "doubled_altered"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 26 章"
+ },
+ {
+  "id": "figured_bass",
+  "名": "数字低音怎样换成记号",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "6=X/3，64=X64，65/43/42 是七和弦转位；数字按低音上方几度数，不是和弦的几度。4–3 写成声部里的延留，# 表示低音上方三度升高",
+  "何时": "读谱例或按数字写四部时；一个低音配 5–6 就是原位接六和弦",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:4\")\ns.chords(\"A\", \"I | V/3 | I | V\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 | D5 | C5 | C5 - B4 -\"), (\"A\", \"counter\", \"G4 | G4 | G4 | G4\"),\n                (\"T\", \"counter\", \"E4 | G4 | E4 | D4\"), (\"B\", \"bass\", \"C3 | B2 | C3 | G2\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [],
+  "源": "Open Music Theory"
+ },
+ {
+  "id": "spelling",
+  "名": "变化和弦要按去向拼写",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop",
+   "film",
+   "jazz"
+  ],
+  "说明": "上行的变音用升号，下行用降号：V7/ii 是 C#，bVI 是 Ab。Ger6 的 F# 与 Ab7 的 Gb 同音不同去向",
+  "何时": "写绝对音名时；用和弦几度 h3、h7 或级数就不会拼错",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:5\")\ns.chords(\"A\", \"I | V7/ii | ii | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | #1' - - - | 2' - - - | 7 - - - | 1' - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "key_signature",
+  "名": "把调写对",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "pop",
+   "film"
+  ],
+  "说明": "真正转了调就用 s.key 换调，级数、导音检查、调号都跟着它走；只是离调用 V7/x，不换调",
+  "何时": "新调有自己的终止、停留两小节以上才换",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:6\")\ns.key(\"A:5-6\", \"G major\")\ns.chords(\"A\", \"I | IV | V7 | I | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | 6 - - - | 7 - - - | 1' - - - | 4 - - - | 3 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "modulation_unconfirmed",
+   "modulation"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "double_which",
+  "名": "重复哪个音",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "四声部原位重复根音；大三和弦的三音少重复，小三和弦可以；viio/3、iio/3 重复低音；四六重复低音；N6 重复四级音；导音、七音、变化音不重复",
+  "何时": "写四部时先填低音和旋律，再选能让内声部走得近的重复音",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"I | viio/3 | I/3\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 | B4 | C5\"), (\"A\", \"counter\", \"G4 | F4 | G4\"),\n                (\"T\", \"counter\", \"E4 | D4 | C4\"), (\"B\", \"bass\", \"C3 | D3 | E3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "doubled_leading_tone",
+   "doubled_seventh",
+   "doubled_altered",
+   "sixfour_doubling",
+   "neapolitan_doubling"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》；AP Music Theory 2025 评分标准"
+ },
+ {
+  "id": "three_part",
+  "名": "三声部写法",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "三个声部时三和弦可省五音，七和弦省五音，保留三音和七音；三声部完整时根、三、五各一",
+  "何时": "弦乐三重奏、女声三部；终止主和弦可以三个根音加三音里取两种",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | IV | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | 6 - - - | 4 - - - | 3 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"(3 1') - - - | (4 1') - - - | (4 7) - - - | (3 1') - - -\")",
+  "规则": [
+   "missing_third"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "satb_tracks",
+  "名": "四声部各写一轨",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "四条轨各写一个声部，角色依次 lead、counter、counter、bass，规则才能逐声部查解决、重复和平行",
+  "何时": "合唱、四重奏、赞美诗；外声部先写好再填内声部",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"G major\", tempo=72, form=\"A:4\")\ns.chords(\"A\", \"I | IV | V7 | I\")\nfor n, r, g in ((\"S\", \"lead\", \"B4 | C5 | A4 | G4\"), (\"A\", \"counter\", \"G4 | G4 | F#4 | G4\"),\n                (\"T\", \"counter\", \"D4 | E4 | D4 | B3\"), (\"B\", \"bass\", \"G2 | C3 | D3 | G2\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "leading_tone_resolution",
+   "seventh_resolution"
+  ],
+  "源": "AP Music Theory 2025 评分标准"
+ },
+ {
+  "id": "satb_auto",
+  "名": "自动四部配置",
+  "类": "写法",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "voicing=\"satb\" 按和弦逐个排四部，自动避平行、不重复导音；四六、增六、那不勒斯这些关键处自己核对",
+  "何时": "要合唱背景而不想逐音写时；外声部重要就自己写四轨",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:4\")\ns.chords(\"A\", \"I | ii/3 | V7 | I\")\ns.track(\"合唱\", sf(\"choir\"), \"pad\", voicing=\"satb\").play(\"A\", \"x - - - | x - - - | x - - - | x - - -\")",
+  "规则": [],
+  "源": "本工具"
+ },
+ {
+  "id": "bass_given",
+  "名": "给低音配上三声部",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "先按低音级数定和弦（八度规则），再写旋律与它反向，最后内声部保持共同音、就近走",
+  "何时": "有现成低音线或数字低音时；同一低音重复就换转位或变和弦",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:6\")\ns.chords(\"A\", \"I | V7/3 | I | IV | V | I\")\nfor n, r, g in ((\"S\", \"lead\", \"G4 | F4 | E4 | F4 | D4 | C4\"), (\"A\", \"counter\", \"E4 | D4 | C4 | C4 | B3 | G3\"),\n                (\"T\", \"counter\", \"C4 | G3 | G3 | A3 | G3 | E3\"), (\"B\", \"bass\", \"C3 | B2 | C3 | F2 | G2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [],
+  "源": "Aldwell/Schachter《Harmony and Voice Leading》"
+ },
+ {
+  "id": "melody_given",
+  "名": "给旋律配和声",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "pop",
+   "romantic"
+  ],
+  "说明": "先定句末终止，从后往前排；强拍的旋律音要是和弦音，弱拍的经过、辅助不必配；每小节先用 I、IV、V 试，再替换",
+  "何时": "旋律已定时；一个音可作根、三、五，选能让低音走成线的那个",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:8\")\ns.chords(\"A\", \"I | IV | I | V | I | ii/3 | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 4 5 3 | 6 5 4 - | 5 4 3 1 | 2 - - . | 3 4 5 3 | 4 5 6 4 | 2 1 7, 2 | 1 - - .\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "melody_off_chords",
+   "nct_unclassified"
+  ],
+  "源": "Aldwell/Schachter《Harmony and Voice Leading》"
+ },
+ {
+  "id": "keyboard_style",
+  "名": "键盘式四部",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "左手只弹低音，右手三个音排在一个八度以内；上三声部靠拢着走，与低音反向",
+  "何时": "赞美诗伴奏、钢琴和弦段；比合唱排列省手",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"F major\", tempo=72, form=\"A:4\")\ns.chords(\"A\", \"I | IV | V7 | I\")\ns.track(\"左手\", sf(\"piano\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"右手\", sf(\"piano\"), \"chords\", at=\"A3\").play(\"A\", \"(A3 C4 F4) - - - | (Bb3 D4 F4) - - - | (Bb3 C4 E4) - - - | (A3 C4 F4) - - -\")",
+  "规则": [],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "outer_first",
+  "名": "先外声部",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop",
+   "film",
+   "jazz"
+  ],
+  "说明": "旋律加低音两条线先单独好听：多反向、多三六度，低音有自己的方向，再填中间",
+  "何时": "任何和声织体开写时；内声部救不了坏的外声部",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:8\")\ns.chords(\"A\", \"I | V/3 | vi | iii | IV | I/3 | ii/3 | V\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | 5 - - - | 3 - - - | 5 - - - | 6 - - - | 5 - - - | 4 - - - | 2 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \".\")",
+  "规则": [],
+  "源": "Aldwell/Schachter《Harmony and Voice Leading》"
+ },
+ {
+  "id": "bass_line",
+  "名": "低音写成旋律",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop",
+   "film",
+   "jazz"
+  ],
+  "说明": "用转位让低音多走级进，跳进留给终止的 4–5–1；同一低音别从弱拍重复到下一小节强拍",
+  "何时": "主歌、副歌的低音不只弹根音；原位和弦连成一串会顿",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:8\")\ns.chords(\"A\", \"I | V/3 | vi | I/5 | IV | I/3 | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"1' - - - | 7 - - - | 6 - - - | 5 - - - | 4 - - - | 3 - - - | 2 - - - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "bass_symbol_mismatch",
+   "harmonic_syncopation"
+  ],
+  "源": "Aldwell/Schachter《Harmony and Voice Leading》"
+ },
+ {
+  "id": "common_tones",
+  "名": "共同音与就近",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop",
+   "film",
+   "jazz"
+  ],
+  "说明": "换和弦时相同的音留在同一声部，其余走最近的音；根音四五度关系有一个共同音，三度关系有两个，二度关系没有，上声部与低音反向",
+  "何时": "内声部、铺底、弦乐；二度关系（IV–V、V–vi）最容易出平行",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:5\")\ns.chords(\"A\", \"I | vi | IV | V | I\")\nfor n, r, g in ((\"S\", \"lead\", \"G4 | A4 | A4 | G4 | G4\"), (\"A\", \"counter\", \"E4 | E4 | F4 | D4 | E4\"),\n                (\"T\", \"counter\", \"C4 | C4 | C4 | B3 | C4\"), (\"B\", \"bass\", \"C3 | A2 | F2 | G2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [],
+  "源": "Aldwell/Schachter《Harmony and Voice Leading》"
+ },
+ {
+  "id": "lt_resolve",
+  "名": "导音怎样解决",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "V、V7、viio 里的导音上行半音到主音；外声部必须。内声部在 V–I 可降三度到五音，换来完整主和弦",
+  "何时": "收束处；乐句中间的 1–7–6 下行、五度圈模进可以不上行",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:2\")\ns.chords(\"A\", \"V7 | I\")\nfor n, r, g in ((\"S\", \"lead\", \"F4 | E4\"), (\"A\", \"counter\", \"D4 | C4\"),\n                (\"T\", \"counter\", \"B3 | G3\"), (\"B\", \"bass\", \"G2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "leading_tone_resolution"
+  ],
+  "源": "AP Music Theory 2025 评分标准"
+ },
+ {
+  "id": "lt_bass_down",
+  "名": "低音 1–7–6",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "I–V/3–vi 或 i–V/3–v/3 里低音的七级夹在 1 和 6 之间下行，是经过，不必回到主音",
+  "何时": "下行低音线、哀歌低音开头",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | V/3 | vi | V\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | 5 - - - | 1' - - - | 7 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "leading_tone_resolution"
+  ],
+  "源": "AP Music Theory 2025 评分标准"
+ },
+ {
+  "id": "seventh_down",
+  "名": "七音下行",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "七音在换和弦时下行级进；ii7 的七音可保持到终止四六再下行；V43–I/3 里七音可随低音平行十度上行",
+  "何时": "所有七和弦；想让旋律从 4 上到 5，就用 V7/5–I/3",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"ii7/3 | I64 V7 | I\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 | C5 B4 | C5\"), (\"A\", \"counter\", \"A4 | G4 F4 | E4\"),\n                (\"T\", \"counter\", \"D4 | E4 D4 | C4\"), (\"B\", \"bass\", \"F2 | G2 G2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "seventh_resolution"
+  ],
+  "源": "AP Music Theory 2025 评分标准"
+ },
+ {
+  "id": "seventh_prep",
+  "名": "七音的来路",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "七音由保持、级进或上行小跳得来，不从上方大跳落下；严格写法里 ii7、IVmaj7、vi7 的七音要在前一和弦先出现",
+  "何时": "声乐与严格风格；器乐分解音型不受限",
+  "写法": "s = Song(\"t\", idiom=\"counterpoint\", key=\"C major\", tempo=72, form=\"A:4\")\ns.chords(\"A\", \"I | ii7/3 | V | I\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 | C5 | B4 | C5\"), (\"A\", \"counter\", \"G4 | A4 | G4 | G4\"),\n                (\"T\", \"counter\", \"E4 | D4 | D4 | E4\"), (\"B\", \"bass\", \"C3 | F3 | G3 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "seventh_approach",
+   "nondominant_seventh_prep"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 15 章"
+ },
+ {
+  "id": "v42",
+  "名": "V42 到 I/3",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "属七第三转位的七音在低音，只能下行到 I/3。V7 的低音半路走到七音再下行也是它",
+  "何时": "低音 5–4–3 或 1–(7)4–3；想避开原位收束时",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"I | V42 | I/3\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 | B4 | C5\"), (\"A\", \"counter\", \"G4 | G4 | G4\"),\n                (\"T\", \"counter\", \"E4 | D4 | C4\"), (\"B\", \"bass\", \"C3 | F3 | E3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "v42_resolution"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 13 章"
+ },
+ {
+  "id": "viio7",
+  "名": "减七和弦的解决",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "viio7：根音（导音）上行半音，七音 b6 下行到 5，减五度向内收到三度。viio7–V7 只需七音下行一级",
+  "何时": "小调里代替 V7，紧张更集中；大调借 b6 用 viio7",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C minor\", tempo=72, form=\"A:2\")\ns.chords(\"A\", \"viio7 | i\")\nfor n, r, g in ((\"S\", \"lead\", \"Ab4 | G4\"), (\"A\", \"counter\", \"F4 | Eb4\"),\n                (\"T\", \"counter\", \"D4 | C4\"), (\"B\", \"bass\", \"B2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "dim7_resolution",
+   "seventh_resolution"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 14 章"
+ },
+ {
+  "id": "viio6",
+  "名": "viio 用第一转位",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "减三和弦低音避开减五度，写 viio/3，多作 I 与 I/3 之间的经过；重复低音",
+  "何时": "代替 V43 连接 I–I/3；五度圈模进里可以原位",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"I | viio/3 | I/3\")\nfor n, r, g in ((\"S\", \"lead\", \"G4 | F4 | G4\"), (\"A\", \"counter\", \"E4 | D4 | C4\"),\n                (\"T\", \"counter\", \"C4 | B3 | G3\"), (\"B\", \"bass\", \"C3 | D3 | E3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "root_position_viio"
+  ],
+  "源": "AP Music Theory 2025 评分标准"
+ },
+ {
+  "id": "cad64",
+  "名": "终止四六",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "I64 是 V 上的双重延留（V64–53）：低音 5 不动，3→2、1→7，重复低音；要落在比 V 更强的拍",
+  "何时": "句末要隆重；前面接 ii/3、IV，不接 V",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"ii/3 | I64 V7 | I\")\nfor n, r, g in ((\"S\", \"lead\", \"D5 | C5 B4 | C5\"), (\"A\", \"counter\", \"A4 | G4 F4 | E4\"),\n                (\"T\", \"counter\", \"D4 | E4 D4 | C4\"), (\"B\", \"bass\", \"F2 | G2 G2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "sixfour_type",
+   "cadential64_meter",
+   "cadential64_resolution",
+   "sixfour_doubling"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 9 章"
+ },
+ {
+  "id": "pass64",
+  "名": "经过四六",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "低音级进穿过的四六：I–V64–I/3、IV–I64–IV/3；落弱位，上声部与低音作声部交换",
+  "何时": "连接同一和弦的原位与第一转位",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"I | V64 | I/3\")\nfor n, r, g in ((\"S\", \"lead\", \"E5 | D5 | C5\"), (\"A\", \"counter\", \"G4 | G4 | G4\"),\n                (\"T\", \"counter\", \"C4 | B3 | C4\"), (\"B\", \"bass\", \"C3 | D3 | E3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "sixfour_type"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 9 章"
+ },
+ {
+  "id": "pedal64",
+  "名": "辅助四六",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "低音不动，上方两声部 5–6–5、3–4–3 往返：I–IV64–I、V–I64–V",
+  "何时": "让停住的主和弦动起来；开头、尾声",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"I | IV64 | I\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 | C5 | C5\"), (\"A\", \"counter\", \"G4 | A4 | G4\"),\n                (\"T\", \"counter\", \"E4 | F4 | E4\"), (\"B\", \"bass\", \"C3 | C3 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "sixfour_type"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 9 章"
+ },
+ {
+  "id": "arp64",
+  "名": "分解四六",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "同一和弦里低音走到五音：圆舞曲、进行曲的低音根–五交替",
+  "何时": "舞曲伴奏；重拍低音仍是根音",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:3\", meter=\"3/4\")\ns.chords(\"A\", \"I | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - 3 | 4 - 2 | 1 - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h1 . . | h1 . . | h1 . .\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \". x x\")",
+  "规则": [
+   "sixfour_type"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 9 章"
+ },
+ {
+  "id": "tsd",
+  "名": "功能次序",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop",
+   "film",
+   "jazz"
+  ],
+  "说明": "主 T（I vi iii）→下属 S（IV ii）→属 D（V viio）→主。同功能内可换，句内不倒走",
+  "何时": "古典、赞美诗、多数流行；蓝调、摇滚、调式不受此限",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | ii/3 | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 4 - - - | 2 - - - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "retrogression",
+   "weak_succession"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 7 章"
+ },
+ {
+  "id": "retro",
+  "名": "属不退回下属",
+  "类": "规则",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "V 之后原位 IV、ii 会泄气；要用就写 V–IV/3–V7/3，低音级进，或隔着乐句",
+  "何时": "功能和声的乐句内部；摇滚、蓝调的 V–IV–I 是特色",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:5\")\ns.chords(\"A\", \"I | V | IV/3 | V7/3 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 2 - - - | 4 - - - | 4 - - - | 3 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "retrogression"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 7 章"
+ },
+ {
+  "id": "weak_moves",
+  "名": "软弱的连接",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "ii–I、iii–I、vi–I（原位）缺属；iii 与 ii 互接松散。让后者变成 I/3、I64，或中间补 V",
+  "何时": "功能和声；民谣、流行循环里 vi–I、ii–I 可以",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:5\")\ns.chords(\"A\", \"I | vi | ii/3 | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 1 - - - | 2 - - - | 7, - - - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "weak_succession"
+  ],
+  "源": "AP Music Theory 2025 评分标准"
+ },
+ {
+  "id": "iii_vi6",
+  "名": "iii 与 vi/3、iii/3",
+  "类": "判断",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "iii 常在 I–iii–IV（旋律 1–7–6）或 iii–vi 里；vi/3、iii/3 听来像带外音的 I、V，只放在平行六和弦、5–6 进行里",
+  "何时": "旋律 7 下行到 6 时用 iii；不要拿 vi/3 当终点",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:5\")\ns.chords(\"A\", \"I | iii | IV | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"1' - - - | 7 - - - | 6 - - - | 5 - - - | 3 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [],
+  "源": "AP Music Theory 2025 评分标准"
+ },
+ {
+  "id": "substitution",
+  "名": "同功能替换",
+  "类": "写法",
+  "语汇": [
+   "pop",
+   "classical",
+   "film"
+  ],
+  "说明": "共有两个音的和弦可互换：I↔vi↔iii，IV↔ii，V↔viio",
+  "何时": "第二遍重复时换一两个，低音跟着变",
+  "写法": "s.chords(\"A\", \"I | IV | V | I\")\ns.chords(\"B\", \"vi | ii7 | V7 | I\")\nbass.play(\"A B\", \"h0 - - -\")\nlead.play(\"A B\", \"3 - 5 - | 4 - 6 - | 5 - 2 - | 1 - - -\")",
+  "规则": [],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "prolong",
+  "名": "延长一个和弦",
+  "类": "写法",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "用 V7/3、V7/5、viio/3、IV64 围着 I 转，首尾都是 I 或 I/3，听来还是一个和弦",
+  "何时": "主题前四小节、慢板；和声要静、低音要动时",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:5\")\ns.chords(\"A\", \"I | V7/3 | I | viio/3 | I/3\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 4 - - - | 3 - - - | 4 - - - | 5 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [],
+  "源": "Aldwell/Schachter《Harmony and Voice Leading》"
+ },
+ {
+  "id": "octave_rule",
+  "名": "八度规则",
+  "类": "写法",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "低音级进时各级配：1 I，2 V7/5，3 I/3，4 ii7/3，5 V，6 IV/3，7 V7/3；下行 6 级用 V7/V/5，4 级用 V7/7",
+  "何时": "先有低音再配和声；即兴前奏的骨架",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:8\")\ns.chords(\"A\", \"I | V7/5 | I/3 | ii7/3 | V | IV/3 | V7/3 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 4 - - - | 5 - - - | 6 - - - | 5 - - - | 4 - - - | 4 - - - | 3 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "v42_resolution"
+  ],
+  "源": "Open Music Theory 八度规则"
+ },
+ {
+  "id": "harmonic_rhythm",
+  "名": "和声节奏",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop",
+   "film",
+   "jazz"
+  ],
+  "说明": "换和弦的快慢决定速度感：句首一小节一换，近终止加密到一拍一换；强拍换和弦，弱拍起的新和弦不跨小节线",
+  "何时": "旋律密就换得慢；想推进就加密",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | IV | I ii/3 | V7@3 I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - 5 - | 6 - 4 - | 5 - 4 - | 4 3 2 1\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - - | h0 - - - | h0 - h0 - | h0 - - h1\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "harmonic_syncopation"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "minor_cad_v",
+  "名": "小调终止要升导音",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "i 前的属写 V 或 V7，旋律用 #7。v–i、VII–i 是调式终止，没有导音的牵引",
+  "何时": "古典小调的句末；民谣、调式、流行可以用 v、bVII",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"A minor\", tempo=72, form=\"A:4\")\ns.chords(\"A\", \"i | iv | V | i\")\nfor n, r, g in ((\"S\", \"lead\", \"A4 | A4 | G#4 | A4\"), (\"A\", \"counter\", \"E4 | F4 | E4 | E4\"),\n                (\"T\", \"counter\", \"C4 | D4 | B3 | C4\"), (\"B\", \"bass\", \"A2 | D3 | E3 | A2\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "minor_v_cadence",
+   "subtonic_over_dominant"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 7 章"
+ },
+ {
+  "id": "pac",
+  "名": "完满正格终止",
+  "类": "概念",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "V(7)–I 都原位，旋律落在主音，I 在强拍。唯一的句号",
+  "何时": "段落末、全曲末；别在主题中途就用掉",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | ii/3 | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 4 - - - | 2 - - - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")\ns.claim(\"cadence\", \"A:4\", \"PAC\")",
+  "规则": [
+   "cadence",
+   "final_dominant_inverted",
+   "final_chord"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 10 章"
+ },
+ {
+  "id": "iac",
+  "名": "不完满正格终止",
+  "类": "概念",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "V–I，但旋律落 3 或 5，或有一个和弦是转位，或用 viio/3 代替 V。像分号",
+  "何时": "前句末、还要说下去的地方",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | IV | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | 6 - - - | 4 - - - | 3 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")\ns.claim(\"cadence\", \"A:4\", \"IAC\")",
+  "规则": [
+   "cadence",
+   "final_dominant_inverted"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 10 章"
+ },
+ {
+  "id": "hc",
+  "名": "半终止",
+  "类": "概念",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "乐句停在原位三和弦 V 上，旋律多落 2、7、5。停在 V7 是浪漫派写法，不如 V 稳",
+  "何时": "前句末、转折前；第二句用完满终止回答",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | IV | ii/3 | V\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 4 - - - | 4 - - - | 2 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")\ns.claim(\"cadence\", \"A:4\", \"HC\")",
+  "规则": [
+   "cadence",
+   "retrogression"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 10 章"
+ },
+ {
+  "id": "phrygian_hc",
+  "名": "弗里几亚半终止",
+  "类": "概念",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "小调 iv/3–V：低音 b6–5 半音下行，上声部 4–5 反向，张成八度",
+  "何时": "巴洛克慢板末、快板前；宣叙调结尾",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"A minor\", tempo=84, form=\"A:3\")\ns.chords(\"A\", \"i | iv/3 | V\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"1' - - - | 1' - - - | #7 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")\ns.claim(\"cadence\", \"A:3\", \"PHC\")",
+  "规则": [
+   "cadence"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 10 章"
+ },
+ {
+  "id": "deceptive",
+  "名": "阻碍终止",
+  "类": "概念",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "V7 后接 vi（小调 VI），也可接 IV/3。旋律照样 7→1，vi 重复三音",
+  "何时": "把句子拉长：先骗一次，再真正收束",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | ii/3 | V7 | vi\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 4 - - - | 7, - - - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")\ns.claim(\"cadence\", \"A:4\", \"DC\")",
+  "规则": [
+   "cadence",
+   "deceptive_voicing"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 10 章"
+ },
+ {
+  "id": "plagal",
+  "名": "变格终止",
+  "类": "概念",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "IV–I（或 iv–I、ii65–I），1 保持，6→5。多接在正格终止之后作补充，不顶替它",
+  "何时": "尾声、阿门、福音；iv 更温柔",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:5\")\ns.chords(\"A\", \"I | V7 | I | IV | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 2 - - - | 1 - - - | 1 - - - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")\ns.claim(\"cadence\", \"A:5\", \"PC\")",
+  "规则": [
+   "cadence"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 10 章"
+ },
+ {
+  "id": "evaded",
+  "名": "回避终止",
+  "类": "概念",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "眼看到 I，低音却走到 V42 的七音，只能落 I/3，句子停不下来",
+  "何时": "要接着重复终止时；歌剧、协奏曲里连做两次再真收",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | ii/3 | V42 | I/3\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 2 - - - | 7, - - - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")\ns.claim(\"cadence\", \"A:4\", \"EC\")",
+  "规则": [
+   "cadence"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 10 章"
+ },
+ {
+  "id": "viio_cad",
+  "名": "导音终止",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "viio/3–I：低音 2–1，上声部 7–1，外声部走到八度；算不完满终止，力度轻于 V–I",
+  "何时": "文艺复兴与众赞歌的句中停顿",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"IV | viio/3 | I\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 | B4 | C5\"), (\"A\", \"counter\", \"A4 | F4 | G4\"),\n                (\"T\", \"counter\", \"C4 | D4 | E4\"), (\"B\", \"bass\", \"F3 | D3 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "cadence"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "feminine_cad",
+  "名": "阴性终止",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "主和弦落在弱拍，常由强拍的终止四六或倚音推迟。终止种类不变，只是收得软",
+  "何时": "慢板、舞曲（波罗乃兹、萨拉班德）；进行曲结尾不用",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:3\", meter=\"3/4\")\ns.chords(\"A\", \"I | ii/3 | V7@2 I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - 3 | 4 - 2 | 7, - 1\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - | h0 - - | h0 - h1\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - -\")",
+  "规则": [
+   "cadence"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "applied_v",
+  "名": "副属和弦",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop",
+   "film",
+   "jazz"
+  ],
+  "说明": "V7/x 是 x 的属：目标是大三或小三和弦，不是减三。它的三音是临时导音，上行半音；七音下行",
+  "何时": "给任一和弦加推力；重复乐句时替换掉平淡的 I、vi",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:4\")\ns.chords(\"A\", \"I | V7/V | V | I\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 | C5 | B4 | C5\"), (\"A\", \"counter\", \"G4 | F#4 | G4 | G4\"),\n                (\"T\", \"counter\", \"E4 | D4 | D4 | E4\"), (\"B\", \"bass\", \"C3 | D3 | G2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "applied_resolution",
+   "leading_tone_resolution",
+   "applied_to_diminished"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 16 章"
+ },
+ {
+  "id": "applied_vii",
+  "名": "副导和弦",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "viio7/x 根音在 x 下方半音，低音半音爬上去；大三和弦目标也可用 viiø7/x",
+  "何时": "低音 4–#4–5、1–#1–2 的半音经过",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:5\")\ns.chords(\"A\", \"I | viio7/ii | ii | viio7/V | V\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 3 - - - | 2 - - - | 1 - - - | 7, - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "applied_resolution"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 17 章"
+ },
+ {
+  "id": "applied_chain",
+  "名": "副属连环",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop"
+  ],
+  "说明": "V7/vi–V7/ii–V7/V–V7–I：每个和弦的三音不上行，半音下降成为下一个的七音，两声部一路半音下滑",
+  "何时": "桥段、拉格泰姆、爵士桥；一个和弦至少给一小节或半小节",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:4\")\ns.chords(\"A\", \"V7/ii | V7/V | V7 | I\")\nfor n, r, g in ((\"S\", \"lead\", \"G4 | F#4 | F4 | E4\"), (\"A\", \"counter\", \"C#4 | C4 | B3 | C4\"),\n                (\"T\", \"counter\", \"A3 | A3 | G3 | G3\"), (\"B\", \"bass\", \"A2 | D3 | G2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "applied_resolution",
+   "leading_tone_resolution"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 17 章"
+ },
+ {
+  "id": "applied_deceptive",
+  "名": "副属的阻碍解决",
+  "类": "写法",
+  "语汇": [
+   "romantic",
+   "classical"
+  ],
+  "说明": "V7/vi 不到 vi 而到 IV，即到 x 的六级；低音上行级进，与 V–vi 同理",
+  "何时": "想推又想拐弯时；IV 之后照常到 V",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:5\")\ns.chords(\"A\", \"I | V7/vi | IV | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | #5 - - - | 6 - - - | 7 - - - | 1' - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "applied_resolution"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 16 章"
+ },
+ {
+  "id": "mixture",
+  "名": "借用和弦",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop",
+   "film"
+  ],
+  "说明": "大调借同主音小调的 iv、iiø7、bVI、bIII、bVII、viio7。b6 下行到 5，b3 下行到 2 或保持",
+  "何时": "忽然一暗：副歌末、再现；IV–iv–I 用同一声部走 6–b6–5",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"IV | iv | I\")\nfor n, r, g in ((\"S\", \"lead\", \"A4 | Ab4 | G4\"), (\"A\", \"counter\", \"F4 | F4 | E4\"),\n                (\"T\", \"counter\", \"C4 | C4 | C4\"), (\"B\", \"bass\", \"F2 | F2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "mixture_flat6"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 21 章"
+ },
+ {
+  "id": "neapolitan",
+  "名": "那不勒斯六和弦",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "N6 = bII 的第一转位，低音 4，重复 4。b2 下行到 7，或经 1；后接 V、i64、viio7/V",
+  "何时": "小调终止前替换 iio/3，沉重；大调也可借用",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C minor\", tempo=72, form=\"A:4\")\ns.chords(\"A\", \"i | N6 | V7 | i\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 | Db5 | B4 | C5\"), (\"A\", \"counter\", \"G4 | F4 | F4 | Eb4\"),\n                (\"T\", \"counter\", \"Eb4 | Ab3 | G3 | G3\"), (\"B\", \"bass\", \"C3 | F2 | G2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "neapolitan_melodic",
+   "neapolitan_goal",
+   "neapolitan_doubling"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 22 章"
+ },
+ {
+  "id": "aug6",
+  "名": "增六和弦",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "低音 b6 与上方 #4 反向走到 5 的八度。It6=b6 1 #4（重复 1），Fr6 加 2，Ger6 加 b3",
+  "何时": "半终止前的强调；大调里也写 It6、Fr6、Ger6",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C minor\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"i | It6 | V\")\nfor n, r, g in ((\"S\", \"lead\", \"G4 | F#4 | G4\"), (\"A\", \"counter\", \"Eb4 | C4 | D4\"),\n                (\"T\", \"counter\", \"C4 | C4 | B3\"), (\"B\", \"bass\", \"C3 | Ab2 | G2\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "aug6_resolution",
+   "doubled_altered"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 23 章"
+ },
+ {
+  "id": "ger6",
+  "名": "德国增六与平行五度",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "Ger6 直进 V 时 b6–b3 到 5–2 是平行五度。先进 i64 就化开；莫扎特在内声部与低音间放行，外声部不行",
+  "何时": "Ger6 最常见的走法就是接终止四六",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C minor\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"Ger6 | i64 V7 | i\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 | C5 B4 | C5\"), (\"A\", \"counter\", \"F#4 | G4 F4 | Eb4\"),\n                (\"T\", \"counter\", \"Eb4 | Eb4 D4 | C4\"), (\"B\", \"bass\", \"Ab2 | G2 G2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "ger6_outer_fifths",
+   "aug6_resolution"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 23 章"
+ },
+ {
+  "id": "aug6_applied",
+  "名": "增六去别的和弦",
+  "类": "写法",
+  "语汇": [
+   "romantic",
+   "classical"
+  ],
+  "说明": "增六可以指向任何大三、小三和弦：Ger6/V 低音是 V 的 b6（C 大调的 Eb），#4 是 C#，反向走到 D。增六转位时 b6 不在低音，仍要反向",
+  "何时": "给 V、IV、ii 加一次半音夹击；后面必须是它指的那个和弦",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | Ger6/V | V7/V | V\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"G4 - - - | G4 - - - | F#4 - - - | G4 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "aug6_resolution"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 24 章"
+ },
+ {
+  "id": "ct_dim7",
+  "名": "共同音减七",
+  "类": "写法",
+  "语汇": [
+   "romantic",
+   "classical"
+  ],
+  "说明": "与主和弦共有根音的减七，如 I–#iio7–I：不是导音和弦，根音保持，其余级进返回",
+  "何时": "给停住的 I 上色；流行、拉格泰姆也常见",
+  "写法": "s = Song(\"t\", idiom=\"romantic\", key=\"C major\", tempo=84, form=\"A:3\")\ns.chords(\"A\", \"I | #iio7/7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | #4 - - - | 5 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 25 章"
+ },
+ {
+  "id": "ct_aug6",
+  "名": "共同音增六",
+  "类": "写法",
+  "语汇": [
+   "romantic"
+  ],
+  "说明": "与主和弦共有根音的增六：1、3 保持或 b3–3，b6–5，#4–5，直接回 I，不经过 V",
+  "何时": "舒伯特式的摇晃；记成 bVI7–I 时 #4 会拼成 b5，改用音名写旋律",
+  "写法": "s = Song(\"t\", idiom=\"romantic\", key=\"C major\", tempo=84, form=\"A:3\")\ns.chords(\"A\", \"I | bVI7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"1' - - - | 1' - - - | 1' - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 25 章"
+ },
+ {
+  "id": "mediants",
+  "名": "半音中音关系",
+  "类": "写法",
+  "语汇": [
+   "film",
+   "romantic"
+  ],
+  "说明": "根音相距大小三度、同为大三（或同为小三）的和弦：I–bVI、I–bIII、I–III、I–VI，共有一个音，保持它",
+  "何时": "换景、惊奇；连用两次以上就失去效果",
+  "写法": "s.chords(\"A\", \"I | bVI | I | bIII\")\nbass.play(\"A\", \"h0 - - -\")\nlead.play(\"A\", \"1 - - - | 1 - - - | 1 - 5 - | 5 - - -\")",
+  "规则": [],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 21 章"
+ },
+ {
+  "id": "bVI_bVII",
+  "名": "bVI–bVII–I",
+  "类": "写法",
+  "语汇": [
+   "film",
+   "pop",
+   "romantic"
+  ],
+  "说明": "三个大三和弦整块上行全音，b6 不必下行：这里它是和弦根音",
+  "何时": "胜利、升华的收尾；代替 V–I",
+  "写法": "s.chords(\"A\", \"I | bVI | bVII | I\")\nbass.play(\"A\", \"h0 - - -\")\nlead.play(\"A\", \"3 - 1 - | b3 - 1 - | 2 - 4 - | 3 - - -\")",
+  "规则": [
+   "mixture_flat6"
+  ],
+  "源": "通行做法"
+ },
+ {
+  "id": "hexatonic",
+  "名": "极远的三和弦",
+  "类": "写法",
+  "语汇": [
+   "film",
+   "romantic"
+  ],
+  "说明": "两个三和弦没有共同音、各声部只走半音：小调 i–nIII（Cm–E）；i–bvi（Cm–Abm）共有 b3。都不属于一个调",
+  "何时": "恐怖、死亡、魔法；一次两个和弦来回",
+  "写法": "s = Song(\"t\", idiom=\"film\", key=\"C minor\", tempo=60, form=\"A:4\")\ns.chords(\"A\", \"i | bvi | i | nIII\")\ns.track(\"弦\", sf(\"strings\"), \"pad\", at=\"C3\").play(\"A\", \"x - - -\")\ns.track(\"低音\", sf(\"contrabass\"), \"bass\", at=\"E1\").play(\"A\", \"h0 - - -\")",
+  "规则": [],
+  "源": "Cohn《Audacious Euphony》"
+ },
+ {
+  "id": "plr",
+  "名": "新黎曼变换",
+  "类": "写法",
+  "语汇": [
+   "film",
+   "romantic"
+  ],
+  "说明": "P 换大小（C–Cm），L 换根音（C–Em），R 换关系调（C–Am）：每步只动一个声部。PL 循环走大三度，PR 循环走小三度",
+  "何时": "需要不停换色又没有终止感时",
+  "写法": "s.chords(\"A\", \"C Cm | Ab Abm | E Em | C\")\nbass.play(\"A\", \"h0 - h0 -\")\nlead.play(\"A\", \"G4 - G4 - | Ab4 - Ab4 - | G#4 - G4 - | G4 - - -\")",
+  "规则": [],
+  "源": "Cohn《Audacious Euphony》"
+ },
+ {
+  "id": "chromatic_inner",
+  "名": "内声部半音线",
+  "类": "写法",
+  "语汇": [
+   "pop",
+   "film",
+   "romantic"
+  ],
+  "说明": "和弦不换，一条线半音走：i–imaj7–i7–i6 的 1–7–b7–6，或 I–I+–Iadd6–I7 的 5–#5–6–b7",
+  "何时": "叙事、悬疑；放低音就是 i i/7…的下行线",
+  "写法": "s.key(\"A\", \"A minor\")\ns.chords(\"A\", \"i | imaj7 | i7 | iadd6\")\nbass.play(\"A\", \"h1 - - -\")\nstrings.play(\"A\", \"A4 - - - | G#4 - - - | G4 - - - | F#4 - - -\")\nlead.play(\"A\", \"E5 - C5 - | E5 - C5 - | E5 - C5 - | E5 - - -\")\nkeys.play(\"A\", None)",
+  "规则": [],
+  "源": "通行做法"
+ },
+ {
+  "id": "lament",
+  "名": "哀歌低音",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "小调低音从 1 下到 5。自然型 i v/3 iv/3 V（1 7 6 5）；半音型 i V/3 v/3 IV/3 iv/3 V（1 #7 7 #6 6 5）",
+  "何时": "悲伤的固定低音；普赛尔、蒙特威尔第",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C minor\", tempo=84, form=\"A:6\")\ns.chords(\"A\", \"i | V/3 | v/3 | IV/3 | iv/3 | V\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"1' - - - | 2' - - - | 2' - - - | 1' - - - | 1' - - - | #7 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [],
+  "源": "Rosand 1979"
+ },
+ {
+  "id": "seq_fifths",
+  "名": "下行五度模进",
+  "类": "写法",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "根音每次下五度（上四度）：I IV viio iii vi ii V I。中间的 viio、iio 可原位，导音不必上行；各声部两和弦一组照搬",
+  "何时": "连接、推进、离开主题；用三到四组，末组改成终止",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"A minor\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"i iv | VII III | VI iio | V i\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"1' - 6 - | 7 - 5 - | 6 - 4 - | #7, - 1 -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - h0 -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "root_position_viio"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 7 章"
+ },
+ {
+  "id": "seq_thirds",
+  "名": "下行三度模进",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "pop"
+  ],
+  "说明": "I V vi iii IV I：根音下四度、上二度交替，每组降三度（卡农、罗马内斯卡）；换成 I V/3 vi iii/3 低音就一路级进下行",
+  "何时": "庄重渐进；流行也能整段循环",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"D major\", tempo=84, form=\"A:5\")\ns.chords(\"A\", \"I V | vi iii | IV I | IV V | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3' - 2' - | 1' - 7 - | 6 - 5 - | 6 - 7 - | 1' - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - h0 - | h0 - h0 - | h0 - h0 - | h0 - h0 - | h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "retrogression",
+   "weak_succession"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 7 章"
+ },
+ {
+  "id": "seq_56",
+  "名": "上行 5–6",
+  "类": "写法",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "低音级进上行，每个低音上先五度后六度：I vi/3 | ii viio/3 | …。六度插在中间，断开了平行五度",
+  "何时": "步步抬升到高潮",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"I vi/3 | ii viio/3 | V7 I\")\nfor n, r, g in ((\"S\", \"lead\", \"G4 A4 | A4 B4 | B4 C5\"), (\"A\", \"counter\", \"E4 E4 | F4 F4 | F4 E4\"),\n                (\"T\", \"counter\", \"C4 C4 | D4 D4 | D4 C4\"), (\"B\", \"bass\", \"C3 C3 | D3 D3 | G2 C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [],
+  "源": "Aldwell/Schachter《Harmony and Voice Leading》"
+ },
+ {
+  "id": "seq_applied",
+  "名": "副属模进：蒙特与丰泰",
+  "类": "写法",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "丰泰 V7/ii–ii–V7–I 逐级下，蒙特 V7/IV–IV–V7/V–V 逐级上；低音用副属的三音就成半音线",
+  "何时": "第二部分开头、再现前；短，两组就够",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:4\")\ns.chords(\"A\", \"V7/ii/3 | ii | V7/3 | I\")\nfor n, r, g in ((\"S\", \"lead\", \"G4 | F4 | F4 | E4\"), (\"A\", \"counter\", \"E4 | D4 | D4 | C4\"),\n                (\"T\", \"counter\", \"A3 | A3 | G3 | G3\"), (\"B\", \"bass\", \"C#3 | D3 | B2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "applied_resolution"
+  ],
+  "源": "Gjerdingen《Music in the Galant Style》"
+ },
+ {
+  "id": "par_sixths",
+  "名": "平行六和弦链",
+  "类": "写法",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "一串第一转位和弦上下级进（法布尔东）：外声部平行六度，内声部与旋律成四度，没有五度可平行",
+  "何时": "快速经过、连接两个支点；两端接原位",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:3\")\ns.chords(\"A\", \"I/3 IV/3 | iii/3 ii/3 | I/3 I\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 F5 | E5 D5 | C5 C5\"), (\"A\", \"counter\", \"G4 C5 | B4 A4 | G4 E4\"), (\"B\", \"bass\", \"E3 A3 | G3 F3 | E3 C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "weak_succession"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 7 章"
+ },
+ {
+  "id": "seq_limit",
+  "名": "模进到第三次就变",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "同一单元原样移动两次最有力，第三次开始缩短、转向或终止；级数音程要一致，末次才改",
+  "何时": "展开、连接；整圈五度圈和流行循环例外",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I IV | viio iii | vi ii | V7 I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - 6 - | 4 - 5 - | 3 - 4 - | 2 - 1 -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - h0 -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [],
+  "源": "Norton《Musician's Guide》22 章"
+ },
+ {
+  "id": "near_keys",
+  "名": "近关系调",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop"
+  ],
+  "说明": "调号相差不超过一个升降号的五个调：C 大调是 G、F、a、e、d。它们的主和弦都是原调的自然三和弦",
+  "何时": "古典曲式只在近关系调之间走；大调先去属，小调先去关系大调",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:8\")\ns.key(\"A:4-5\", \"G major\")\ns.chords(\"A\", \"I | V7 | I | V7 | I | I | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | 4 - - - | 3 - - - | 4 - - - | 3 - - - | 5 - - - | 7 - - - | 1' - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "modulation_unconfirmed"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 18 章"
+ },
+ {
+  "id": "tonicize_or_modulate",
+  "名": "离调还是转调",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "只借一两个副属、随即回来是离调，写 V7/x；出现新调的下属–属–主并停在那里，才是转调，写 s.key",
+  "何时": "分不清就看有没有新调的终止",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:6\")\ns.chords(\"A\", \"I | V7/vi | vi | ii/3 | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | #5 - - - | 6 - - - | 4 - - - | 7, - - - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "applied_resolution",
+   "modulation_unconfirmed"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 18 章"
+ },
+ {
+  "id": "pivot",
+  "名": "共同和弦转调",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop"
+  ],
+  "说明": "找两调都有的和弦当枢纽（C 的 vi = G 的 ii），紧接新调的 V7–I。枢纽不能是任一调的 V",
+  "何时": "最平滑；换调写在新调属和弦出现的那一小节",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.key(\"A:3-4\", \"G major\")\ns.chords(\"A\", \"I | vi | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - 3 - | 3 - 1 - | 4 - 2 - | 3 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")\ns.claim(\"modulation\", \"A\", \"G major\", \"pivot\")",
+  "规则": [
+   "modulation",
+   "modulation_no_pivot"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 18 章"
+ },
+ {
+  "id": "mixture_pivot",
+  "名": "借用和弦作枢纽",
+  "类": "写法",
+  "语汇": [
+   "romantic",
+   "film"
+  ],
+  "说明": "原调的 bVI、iv、N 在远关系调里是自然和弦：C 的 bVI 就是 Ab 的 I、Eb 的 IV",
+  "何时": "一步跨到三四个降号的调",
+  "写法": "s = Song(\"t\", idiom=\"romantic\", key=\"C major\", tempo=84, form=\"A:5\")\ns.key(\"A:4-5\", \"Ab major\")\ns.chords(\"A\", \"I | V7 | bVI | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | 7 - - - | 1' - - - | 2 - - - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "modulation_no_pivot"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 19 章"
+ },
+ {
+  "id": "enh_dim7",
+  "名": "减七等音转调",
+  "类": "写法",
+  "语汇": [
+   "romantic",
+   "classical"
+  ],
+  "说明": "一个减七四个音都可当导音，通向四个大调或小调：B–D–F–Ab 可解到 C、Eb、Gb、A。换调后按新调的 viio7 重写",
+  "何时": "急转；同一声响停一下再转向更清楚",
+  "写法": "s = Song(\"t\", idiom=\"romantic\", key=\"C major\", tempo=84, form=\"A:6\")\ns.key(\"A:3-6\", \"Eb major\")\ns.chords(\"A\", \"I | viio7 | viio7 | I | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | 4 - - - | 2 - - - | 1 - - - | 2 - - - | 3 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "seventh_resolution"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 19 章"
+ },
+ {
+  "id": "enh_ger6",
+  "名": "增六与属七等音",
+  "类": "写法",
+  "语汇": [
+   "romantic"
+  ],
+  "说明": "Ger6 与 bVI7 同音：C 的 V7（G B D F）= B 调的 Ger6（G B D E#），解到 B 的 I64。反过来把 Ger6 当 V7 就升半音",
+  "何时": "低半音、高半音的突转；歌剧、舒伯特",
+  "写法": "s = Song(\"t\", idiom=\"romantic\", key=\"C major\", tempo=84, form=\"A:5\")\ns.key(\"A:3-5\", \"B major\")\ns.chords(\"A\", \"I | V7 | I64 | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"G4 - - - | F4 - - - | F#4 - - - | E4 - - - | D#4 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "aug6_resolution"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 19 章"
+ },
+ {
+  "id": "common_tone",
+  "名": "共同音转调",
+  "类": "写法",
+  "语汇": [
+   "romantic",
+   "film"
+  ],
+  "说明": "旋律单独保持一个音，它在旧和弦是根音，到新和弦成了三音或五音，和声直接换掉",
+  "何时": "三度关系的远调；换景的一刻把伴奏抽空",
+  "写法": "s = Song(\"t\", idiom=\"romantic\", key=\"C major\", tempo=84, form=\"A:5\")\ns.key(\"A:3-5\", \"Ab major\")\ns.chords(\"A\", \"I | V7 | I | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | 7 - - - | C6 - - - | Bb5 - - - | Ab5 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "modulation"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 19 章"
+ },
+ {
+  "id": "direct_mod",
+  "名": "直接转调",
+  "类": "写法",
+  "语汇": [
+   "pop",
+   "classical",
+   "film"
+  ],
+  "说明": "在乐句边界上不经过渡直接换调；流行末副歌升半音或全音最常见",
+  "何时": "新段落开头；古典里只在乐句之间",
+  "写法": "s.key(\"B\", \"D major\")\ns.chords(\"A\", \"I | vi | IV | V7\")\ns.chords(\"B\", \"I | V7 | I | IV\")\nbass.play(\"A B\", \"h1 - - -\")\nlead.play(\"A\", \"3 - 5 - | 1' - 6 - | 4 - 6 - | 5 - - .\")\nlead.play(\"B\", \"3 - 5 - | 4 - 2 - | 1 - 3 - | 4 - - .\")\ns.claim(\"modulation\", \"B\", \"D major\")",
+  "规则": [
+   "modulation"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 19 章"
+ },
+ {
+  "id": "seq_mod",
+  "名": "模进转调",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "同一乐句在新高度原样再来，每次带着自己的 V7–I；级差大二度或小三度",
+  "何时": "展开部、过渡；三次为限",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=96, form=\"A:2 B:2 C:2\")\ns.key(\"B\", \"D minor\"); s.key(\"C\", \"E minor\")\ns.chords(\"A\", \"V7 | I\"); s.chords(\"B C\", \"V7 | i\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A B C\", \"2 4 5 4 | 3 - - .\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A B C\", \"h1 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A B C\", \". x x x\")",
+  "规则": [
+   "modulation_unconfirmed"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 19 章"
+ },
+ {
+  "id": "confirm_key",
+  "名": "转调要巩固",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "到新调后至少有一次原位 V7–I，最好先有新调的下属；停两小节以上再走",
+  "何时": "主题级的转调；过路的写成副属",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:5\")\ns.key(\"A:3-5\", \"G major\")\ns.chords(\"A\", \"I | vi | ii/3 | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 1 - - - | 4 - - - | 7 - - - | 1' - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "modulation_unconfirmed"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 18 章"
+ },
+ {
+  "id": "tonal_plan",
+  "名": "调性布局",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop"
+  ],
+  "说明": "首尾同调，中间按远近排：大调先属调，再关系小调、下属方向，最后回主调；最远的调放在三分之二处",
+  "何时": "两分钟以上的曲子；短歌一个调就够，升调只一次",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=100, form=\"A:4 B:4 C:4\")\ns.key(\"B\", \"G major\")\ns.chords(\"A C\", \"I | IV | V7 | I\"); s.chords(\"B\", \"ii | V7 | I | I\")\ns.track(\"旋律\", sf(\"oboe\"), \"lead\", at=\"C5\").play(\"A C\", \"3 - 5 - | 6 - 4 - | 2 - 7, - | 1 - - .\"); s.tracks[\"旋律\"].play(\"B\", \"4 - 2 - | 7, - 2 - | 1 - 3 - | 1 - - .\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A B C\", \"h1 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A B C\", \". x x x\")",
+  "规则": [
+   "modulation_unconfirmed",
+   "home_ending"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 18、20 章"
+ },
+ {
+  "id": "passing",
+  "名": "经过音",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "级进进、同方向级进出，填满两个和弦音之间的三度；多在弱拍，放强拍就更有分量。半音经过再加一个变音",
+  "何时": "让旋律、低音走成线；最常用的外音",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:3\")\ns.chords(\"A\", \"I | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 4 5 3 | 2 3 4 2 | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "nct_unclassified"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 11–12 章"
+ },
+ {
+  "id": "neighbor",
+  "名": "辅助音",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "级进离开又回到原音；上邻多用调内音，下邻常升半音",
+  "何时": "装饰停住的音；弱拍短时值",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:3\")\ns.chords(\"A\", \"I | V | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 6 5 #4 | 5 - 2 - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "nct_unclassified"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 11–12 章"
+ },
+ {
+  "id": "double_neighbor",
+  "名": "双邻音与换音",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "双邻音：1–2–7–1 上下各绕一下再回来，中间那步是三度跳。换音：8–7–5–6，不协和音下跳三度再级进回",
+  "何时": "装饰终止前的音；换音属严格对位的惯用法",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | IV | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"1 2 7, 1 | 4 5 3 4 | 2 - 7, - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "nct_unclassified"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 11–12 章"
+ },
+ {
+  "id": "appoggiatura",
+  "名": "倚音",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "跳进到强拍的外音，反方向级进解决。解决前可以先绕一个和弦音",
+  "何时": "抒情高点，四小节一处就够",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | IV | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"1 - 6 5 | 5 - 4 - | 6 - 5 2 | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "nct_unclassified"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 11–12 章"
+ },
+ {
+  "id": "escape",
+  "名": "逸音",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "级进离开和弦音，再反方向跳到下一和弦音；短、弱",
+  "何时": "下行旋律里的小回勾",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:3\")\ns.chords(\"A\", \"I | V | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - 3 4 | 2 - 7, - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "nct_unclassified"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 11–12 章"
+ },
+ {
+  "id": "anticipation",
+  "名": "先现音",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "下一和弦的音提前到，短而弱，再奏一次",
+  "何时": "终止处的 2–1–1；流行的切分抢拍用 >h1",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:3\")\ns.chords(\"A\", \"I | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - 5 - | 2 - - [- 1] | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "nct_unclassified"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 11–12 章"
+ },
+ {
+  "id": "suspension",
+  "名": "延留音",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "三步：弱位先作和弦音，强位保持成不协和，再下行级进。常用 9–8、7–6、4–3，低音用 2–3；解决音不在别的上声部先出现（9–8 的低音除外）",
+  "何时": "慢速声乐、弦乐的紧张；不协和落在比解决更强的拍",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"I | V | I\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 - - - | C5 - B4 - | C5 - - -\"), (\"A\", \"counter\", \"G4 | G4 | G4\"),\n                (\"T\", \"counter\", \"E4 | D4 | E4\"), (\"B\", \"bass\", \"C3 | G2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "nct_unclassified",
+   "suspension_upward"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 11 章"
+ },
+ {
+  "id": "sus_kinds",
+  "名": "延留的变体",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "装饰性解决：先绕和弦音再下行；连锁：一个的解决就是下一个的准备（7–6–7–6）；双重：两声部同时延留，9–8 配 4–3",
+  "何时": "对位慢板；连锁配平行六和弦最顺",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=72, form=\"A:3\")\ns.chords(\"A\", \"IV | V | I\")\nfor n, r, g in ((\"S\", \"lead\", \"C5 - - - | C5 A4 B4 - | C5 - - -\"), (\"A\", \"counter\", \"A4 | G4 | G4\"),\n                (\"T\", \"counter\", \"F4 | D4 | E4\"), (\"B\", \"bass\", \"F2 | G2 | C3\")):\n    s.track(n, sf(\"strings\"), r, at=\"C4\").play(\"A\", g)",
+  "规则": [
+   "nct_unclassified"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 11 章"
+ },
+ {
+  "id": "retardation",
+  "名": "延迟音",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic"
+  ],
+  "说明": "与延留相同，但上行解决：V 的 7 保持到 I 上再到 1",
+  "何时": "终止主和弦的第一拍，和 4–3 一起",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:2\")\ns.chords(\"A\", \"V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"7 - - - | 7 - 1' -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "nct_unclassified",
+   "suspension_upward"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 11–12 章"
+ },
+ {
+  "id": "pedal",
+  "名": "持续音",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "低音停在 1 或 5，上面照常换和弦；开始和结束都落在含它的和弦上。写 IV/^1、V7/^1（低音停在调的 1 级）或保持低音轨。高、中声部也可持续",
+  "何时": "属持续在再现前蓄力，主持续在尾声；三个和弦以上才成形",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | IV/^1 | V7/^1 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"5 - - - | 6 - - - | 7 - - - | 1' - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "pedal_point"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 12 章"
+ },
+ {
+  "id": "nct_budget",
+  "名": "外音放多少",
+  "类": "判断",
+  "语汇": [
+   "pop",
+   "classical",
+   "film"
+  ],
+  "说明": "强拍以和弦音为主，外音多在弱拍、短、立即级进解决。每个外音都要说得出名字；跳进又跳出的就是错音",
+  "何时": "写完旋律后逐音核对；流行里调内的 9、6 度可以停留",
+  "写法": "s.chords(\"A\", \"I | vi | IV | V\")\nbass.play(\"A\", \"h1 - - -\")\nlead.play(\"A\", \"3 [4 3] 1 2 | 3 - 1 7, | 1 [2 1] 6, - | 7, 1 2 -\")",
+  "规则": [
+   "nct_unclassified",
+   "nct_strong_leap",
+   "melody_off_chords",
+   "unexplained_tone"
+  ],
+  "源": "docs/research/pitch.md"
+ },
+ {
+  "id": "bass_note_truth",
+  "名": "奏出来的低音才算数",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "pop",
+   "film",
+   "jazz"
+  ],
+  "说明": "和弦记号写的低音要由最低的声部真的奏在和弦起点；低音轨写 h0 就自动跟着转位走，h1 永远是根音",
+  "何时": "有转位和弦时低音轨一律用 h0",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"I | V/3 | vi | IV\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"3 - - - | 2 - - - | 1 - - - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")",
+  "规则": [
+   "bass_symbol_mismatch"
+  ],
+  "源": "本工具"
+ },
+ {
+  "id": "open_fifth",
+  "名": "空五度",
+  "类": "判断",
+  "语汇": [
+   "film",
+   "modal",
+   "classical"
+  ],
+  "说明": "没有三音就听不出大小。要这种古老、空旷，和弦写 I5；写 I 却没人奏三音会报错",
+  "何时": "史诗开头、中世纪、失真吉他；一般段落补上三音",
+  "写法": "s.chords(\"A\", \"I5 | bVII5 | IV5 | I5\")\nbass.play(\"A\", \"h1 - - -\")\nkeys.play(\"A\", \"x - - -\")\nlead.play(\"A\", \"5 - 1' - | 4 - 2 - | 4 - 1 - | 1 - - -\")",
+  "规则": [
+   "missing_third"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "sus_chords",
+  "名": "挂留和弦",
+  "类": "写法",
+  "语汇": [
+   "pop",
+   "film"
+  ],
+  "说明": "sus4、sus2 用四度、二度代替三度。古典里它是延留，要解决到三音；流行里可以停留",
+  "何时": "副歌前的 Vsus4–V；铺底的开放色彩",
+  "写法": "s.chords(\"A\", \"I | Isus2 | V7sus4 | V7\")\nbass.play(\"A\", \"h1 - - -\")\nlead.play(\"A\", \"3 - 5 - | 2 - 5 - | 1 - 4 - | 7, - 2 -\")",
+  "规则": [
+   "missing_third"
+  ],
+  "源": "通行做法"
+ },
+ {
+  "id": "cadenza64",
+  "名": "四六上的华彩",
+  "类": "写法",
+  "语汇": [
+   "classical"
+  ],
+  "说明": "协奏曲在终止四六上停住，独奏自由发挥，以属七上的颤音结束，乐队接主和弦",
+  "何时": "乐章末；四六落强拍，用 hold 延长",
+  "写法": "s = Song(\"t\", idiom=\"classical\", key=\"C major\", tempo=84, form=\"A:4\")\ns.chords(\"A\", \"ii/3 | I64 | V7 | I\")\ns.track(\"旋律\", sf(\"violin\"), \"lead\", at=\"C5\").play(\"A\", \"2 - 4 - | 3 - - - | 2{trill} - - - | 1 - - -\")\ns.track(\"低音\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"h0 - - -\")\ns.track(\"钢琴\", sf(\"piano\"), \"chords\", at=\"F3\").play(\"A\", \"x - - -\")\ns.hold(\"A:2.4\", 1.5)",
+  "规则": [
+   "sixfour_type",
+   "cadential64_resolution"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》"
+ },
+ {
+  "id": "loop_axis",
+  "名": "流行循环没有终止",
+  "类": "判断",
+  "语汇": [
+   "pop",
+   "electronic"
+  ],
+  "说明": "I–V–vi–IV 一类四和弦循环首尾相接，没有句号；段落感靠配器和旋律。想收住就在末轮换成 V–I 或停在 I",
+  "何时": "副歌、舞曲；四轮以后至少改一次转位或末和弦",
+  "写法": "s.chords(\"A B\", \"I | V | vi | IV\")\nbass.play(\"A B\", \"h1 - - -\")\nlead.play(\"A B\", \"3 - 5 - | 2 - 5 - | 3 - 1 - | 1 - 4 -\")",
+  "规则": [],
+  "源": "通行做法"
+ },
+ {
+  "id": "reharmonize",
+  "名": "旧旋律换和弦",
+  "类": "写法",
+  "语汇": [
+   "pop",
+   "jazz",
+   "classical"
+  ],
+  "说明": "保留旋律，换掉和弦：强拍旋律音必须是新和弦的 1、3、5、7 或可用的 9；低音走成新的线",
+  "何时": "第二段副歌、尾声",
+  "写法": "m = \"5 - 3 - | 5 - 3 - | 6 - 4 - | 5 - - .\"\nlead.play(\"A B\", m)\ns.chords(\"A\", \"I | vi7 | IV | V\")\ns.chords(\"B\", \"vi7 | iii | ii7 | V7sus4\")\nbass.play(\"A B\", \"h1 - - -\")",
+  "规则": [
+   "melody_off_chords"
+  ],
+  "源": "通行做法"
+ },
+ {
+  "id": "negative",
+  "名": "轴对称和声",
+  "类": "写法",
+  "语汇": [
+   "pop",
+   "jazz"
+  ],
+  "说明": "以主音与属音的中点为镜：V7↔iv6，ii7↔bVIIadd6，IV↔v，I↔i。旋律 1↔5、2↔4、3↔b3",
+  "何时": "重配和声时换一两处，当借用和弦听",
+  "写法": "s.chords(\"A\", \"I | ivadd6 | I | bVII\")\nbass.play(\"A\", \"h1 - - -\")\nlead.play(\"A\", \"3 - 5 - | 4 - b6 - | 5 - 3 - | 4 - 2 -\")",
+  "规则": [],
+  "源": "Levy《A Theory of Harmony》"
+ },
+ {
+  "id": "minor_67",
+  "名": "小调六七级的走向",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "升六级是为了避开增二度而上到升七级；还原的六、七级往下走到五级。升六级半音退回还原六级后，要继续下到五级。",
+  "何时": "写小调的低音线、内声部级进时。多利亚调式的 #6 是调内音，不受此限。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"A minor\", form=\"A:4\")\ns.chords(\"A\", \"i | IV/3 | iv/3 | V\")\ns.track(\"b\", sf(\"cello\"), \"bass\", at=\"A2\").play(\"A\", \"A2 | F#3 | F3 | E3\")",
+  "规则": [
+   "minor_67_direction",
+   "melodic_aug"
+  ],
+  "源": "Kostka/Payne/Almén《Tonal Harmony》 4 章"
+ }
+]

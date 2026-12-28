@@ -1,0 +1,121 @@
+[
+{
+"id": "hold_back",
+"名": "留到最后才给",
+"类": "写法",
+"语汇": [
+"*"
+],
+"说明": "先让听的人反复遇到一条路，每次都在同一处拐开；要紧的那个音、那步进行只在一个地方给，给的时候放慢、放在正拍。",
+"何时": "全曲只有一件事值得等的时候；说出来就要真的没提前漏过。",
+"写法": "s = Song(\"t\", idiom=\"classical\", key=\"C\", form=\"A:4 B:2\", tempo=80)\nv = s.track(\"vn\", sf(\"violin\"), \"lead\", at=\"C5\"); v.play(\"A\", \"3 4 3 2 | 5 6 5 4 | 3 4 5 6 | 5 4 3 2\"); v.play(\"B\", \"3 4 2 7, | 1 - - .\")\ns.track(\"vc\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"*\", \"1 - 5 -\")\ns.claim(\"withhold\", \"B\", \"1\", lines=\"vn\")",
+"规则": [
+"withhold"
+],
+"源": "craft.md 第 10 条"
+},
+{
+"id": "closing_in",
+"名": "越挤越近（紧接）",
+"类": "写法",
+"语汇": [
+"counterpoint",
+"classical",
+"atonal"
+],
+"说明": "同一句话先等人说完再接，后来说到一半就插进来，最后几乎同时。进入的间隔依次缩短，比加响更有推力。",
+"何时": "赋格尾段、争吵式对话；间隔缩到主题周期的整倍数时会变成平行加厚，错开半拍。",
+"写法": "s = Song(\"t\", idiom=\"classical\", key=\"C\", form=\"A:4\", tempo=84)\nh = P(\"[1 2] 3 5 .\", name=\"h\"); r = P(\". . . .\")\na = s.track(\"a\", sf(\"violin\"), \"lead\", at=\"C5\"); a.play(\"A\", h + r + h + r)\nb = s.track(\"b\", sf(\"viola\"), \"counter\", at=\"C4\"); b.play(\"A\", r + h + P(\". . [1 2] 3 | 5 . . .\", name=\"h\"))\ns.claim(\"entries\", \"A\", \"h\", \"4 4 2\")",
+"规则": [
+"entries",
+"imitation",
+"fugue"
+],
+"源": "Schoenberg《Fundamentals of Musical Composition》；赋格紧接惯例"
+},
+{
+"id": "walk_into_one",
+"名": "两条线走成一个音",
+"类": "写法",
+"语汇": [
+"classical",
+"romantic",
+"film",
+"atonal",
+"minimal"
+],
+"说明": "两件乐器从不同的音各走一步，落到同一个音高上，听起来像忽然只剩一个人。前一刻的音程越紧（二度、三度），汇合越明显。",
+"何时": "最静的一处；汇合后至少停两拍，别马上分开。",
+"写法": "s = Song(\"t\", idiom=\"film\", key=\"C\", form=\"A:2\", tempo=60)\ns.track(\"va\", sf(\"viola\"), \"lead\", at=\"C4\").play(\"A\", \"3 2 1 - | - - - .\")\ns.track(\"vc\", sf(\"cello\"), \"counter\", at=\"C3\").play(\"A\", \"6 7 1' - | - - - .\")\ns.claim(\"meet\", \"A\", \"va+vc\")",
+"规则": [
+"meet"
+],
+"源": "室内乐写法惯例"
+},
+{
+"id": "two_tunes_at_once",
+"名": "两支旋律叠唱",
+"类": "写法",
+"语汇": [
+"*"
+],
+"说明": "先各自完整唱过，再叠在一起。每句开头错开起音，长音对动音，两支隔开五度以上，不同音色；和弦进行要相同。",
+"何时": "副歌之后、结尾之前的一次总合；头两个音撞在一起，后唱的那支就没人听见。",
+"写法": "s = Song(\"t\", idiom=\"pop\", key=\"C\", form=\"A:4\", tempo=96)\ns.chords(\"A\", \"I | vi | IV | V\")\ns.track(\"hi\", sf(\"trumpet\"), \"lead\", at=\"C5\").play(\"A\", \". . 1 [7, 6,] | 5, - . . | . . 6, [5, 4,] | 5, - . .\")\ns.track(\"lo\", sf(\"trombone\"), \"lead\", at=\"C3\").play(\"A\", \"1 3 . . | . [2 3] 4 3 | 1 6, . . | . [7, 1] 2 7,\")\ns.claim(\"partners\", \"A\", \"hi+lo\")",
+"规则": [
+"partners"
+],
+"源": "流行与音乐剧的 countermelody 写法"
+},
+{
+"id": "mirror_two_lines",
+"名": "两条线同时互为倒影",
+"类": "写法",
+"语汇": [
+"*"
+],
+"说明": "同一时刻起音，一个往上几个半音，另一个就往下几个半音，围着一个看不见的轴。音少时比卡农更听得出来。",
+"何时": "两个人说同一件事、方向相反；和声要自己核，对称不等于协和。",
+"写法": "s = Song(\"t\", idiom=\"film\", key=\"C\", form=\"A:2\", tempo=66)\ns.track(\"ob\", sf(\"oboe\"), \"lead\", at=\"C5\").play(\"A\", \"A4 B4 C#5 - | B4 - A4 .\")\ns.track(\"vc\", sf(\"cello\"), \"counter\", at=\"C4\").play(\"A\", \"A4 G4 F4 - | G4 - A4 .\")\ns.claim(\"mirror\", \"A\", axis=\"A4\", lines=\"ob+vc\")",
+"规则": [
+"mirror"
+],
+"源": "Persichetti《Twentieth-Century Harmony》镜像写法"
+},
+{
+"id": "shrinking_bars",
+"名": "拍号自己在倒数",
+"类": "写法",
+"语汇": [
+"atonal",
+"minimal",
+"film"
+],
+"说明": "小节一次比一次短（5 4 3 2 1），没有渐快也会越来越急；骨干音落在每小节头，听的人才数得出来。",
+"何时": "要一个说得清的倒计时；brief 的 meter 按段写明，时长才估得准。",
+"写法": "s = Song(\"t\", idiom=\"atonal\", key=\"C chromatic\", form=\"A:5\", tempo=72)\ns.meter(\"A:1\", \"5/4\"); s.meter(\"A:2\", \"4/4\"); s.meter(\"A:3\", \"3/4\"); s.meter(\"A:4\", \"2/4\"); s.meter(\"A:5\", \"1/4\")\nc = s.track(\"cl\", sf(\"clarinet\"), \"lead\", at=\"C4\")\nfor i, g in enumerate([\"D4 - - F4 E4\", \"C#4 - G4 F#4\", \"C4 - A4\", \"B3 -\", \"Bb3\"]): c.play(f\"A:{i + 1}\", g)\ns.claim(\"bars\", \"A\", \"5/4 4/4 3/4 2/4 1/4\", \"D C# C B Bb\", \"cl\")",
+"规则": [
+"bars"
+],
+"源": "二十世纪加减节拍写法"
+},
+{
+"id": "only_open_strings",
+"名": "只剩空弦",
+"类": "写法",
+"语汇": [
+"classical",
+"chinese",
+"atonal",
+"modal",
+"film"
+],
+"说明": "空弦不能揉、余音长、音色直，几条空弦依次进来像在定音。小提琴 G3 D4 A4 E5，二胡 D4 A4。",
+"何时": "结尾要“什么都不演了”；别的地方少用，它会突出来。",
+"写法": "s = Song(\"t\", idiom=\"atonal\", key=\"C chromatic\", form=\"A:2\", tempo=50)\ns.track(\"vc\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", \"D3{novib} - - - | - - - -\")\ns.track(\"vn\", sf(\"violin\"), \"lead\", at=\"G3\").play(\"A\", \". . A4{novib} - | - - - -\")\ns.claim(\"open_strings\", \"A\", \"vn\"); s.claim(\"open_strings\", \"A\", \"vc\")",
+"规则": [
+"open_strings"
+],
+"源": "Adler《The Study of Orchestration》"
+}
+]

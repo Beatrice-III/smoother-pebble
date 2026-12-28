@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yue"
+version = "1.0"
+description = "给 agent 用的作曲工具：读一份输入，写一份文本谱，核对通过才出音频、MIDI、乐谱和验收单"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=2.1",
+    "scipy>=1.14",
+    "numba>=0.61",            # 合成、采样、效果的热循环
+    "soundfile>=0.13",        # 读写音频
+    "mido>=1.3",              # MIDI
+    "matplotlib>=3.9",        # 总览图
+    "imageio-ffmpeg>=0.6",    # 系统里没有 ffmpeg 时用它自带的
+]
+
+[project.optional-dependencies]
+lyrics = ["pypinyin>=0.53"]   # 普通话歌词自动查声调
+test = ["pytest>=8", "pypinyin>=0.53", "pymupdf>=1.24"]      # pymupdf：看 PDF 上记号有没有压在一起，没装就跳过那两条
+
+[project.scripts]
+yue = "yue.__main__:main"     # 与 python -m yue 相同；在仓库根目录运行，knowledge/ 与 docs/ 不随包安装
+
+[tool.setuptools.packages.find]
+include = ["yue*"]
+
+[tool.setuptools.package-data]
+yue = ["assets/*", "assets/packs/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

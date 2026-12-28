@@ -1,0 +1,2387 @@
+[
+ {
+  "id": "strings_open",
+  "名": "弓弦四件的空弦与音域",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "空弦（低到高）：小提 G3 D4 A4 E5，中提 C3 G3 D4 A4，大提 C2 G2 D3 A3，低提 E1 A1 D2 G2。最低音就是最低空弦，低提写谱高八度。",
+  "何时": "选乐器、定双音前先看空弦；超过第五把位的高音留给独奏或第一小提琴。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"vla\", sf(\"viola\"), \"counter\", at=\"C3\").play(\"A\", \"C3 G3 D4 A4 | E4 - G4 -\")",
+  "规则": [
+   "instrument_low",
+   "instrument_high"
+  ],
+  "源": "yue/instruments.py（orchestralibrary.com、香港中乐团音域表）"
+ },
+ {
+  "id": "bass_extension",
+  "名": "低音提琴 C 延长与五弦贝斯",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "pop",
+   "jazz"
+  ],
+  "说明": "有 C 延长指板或第五弦的低音提琴到 C1，五弦电贝斯到 B0，吉他降弦到 D2。标准琴没有这些音。",
+  "何时": "确实要那几个低音时写 allow 说明是哪种琴；否则升八度。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\nb = s.track(\"cb\", sf(\"contrabass\"), \"bass\", at=\"C1\"); b.play(\"A\", \"C2 - G1 - | C1 - - -\")\ns.allow(\"instrument_low\", \"A\", \"有 C 延长的低音提琴\")",
+  "规则": [
+   "instrument_low"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "double_stops",
+  "名": "双音：相邻两弦各放一指",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic",
+   "film",
+   "modal"
+  ],
+  "说明": "每个音占一根弦，两根弦要相邻，手指要张得到。含一根空弦的最稳；六度、三度、八度好按；两个音都低于第二根弦就按不出。",
+  "何时": "要厚度又只有一把琴时用；整段和声交给两把琴更干净。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"G major\", tempo=88, form=\"A:2\")\ns.track(\"vn\", sf(\"violin\"), \"lead\", at=\"G3\").play(\"A\", \"(D4 B4) - (G3 E4) - | (B3 G4) - (D4 G4) -\")",
+  "规则": [
+   "string_stop",
+   "string_stop_hard",
+   "bowed_chord_size"
+  ],
+  "源": "en.wikipedia.org/wiki/Double_stop；Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "chords_broken",
+  "名": "三四音和弦要滚着拉",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic",
+   "film"
+  ],
+  "说明": "弓一次只压得住相邻两根弦：三四音和弦先带过下面两音，再停在上面两音。单人写 {arp}，下面的音写短。",
+  "何时": "强奏的开头、终止；弱奏的长和弦改分奏。",
+  "写法": "s.track(\"vn\", sf(\"violin\"), \"lead\", at=\"G3\").play(\"A\", \"(G3 D4 B4 G5){arp} . (B4 G5) - | (C4 E4 C5){arp} . (E4 C5) -\")",
+  "规则": [
+   "string_chord_sustain",
+   "bowed_chord_size"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "divisi",
+  "名": "分奏与双音要写清",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "一个声部几个人各拿一个音叫分奏，写 players=人数；一个人拉两根弦叫双音，players=1。分成三部，每部人少一半以上，音量随之变小。",
+  "何时": "要柔和的和弦长音用分奏；要粗犷咬合的力量用双音。",
+  "写法": "s.track(\"vns\", sf(\"violin\"), \"pad\", at=\"C4\", players=12).play(\"A\", \"(E4 G4 C5) - - - | (F4 A4 C5) - - -\", dyn=\"p\")",
+  "规则": [
+   "string_stop"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "bowings",
+  "名": "弓法：分弓、连弓、顿弓、跳弓、抛弓",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic",
+   "film"
+  ],
+  "说明": "分弓一音一弓；连弓几个音一弓（写 ~）；顿弓 martele 每音先咬住再放；跳弓 spiccato 弓弹离弦，中速短音；抛弓一弓弹出几下（stutter 渐密渐弱）。",
+  "何时": "顿弓每秒不过五个音，跳弓约三到八个，更快写 sautille。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2 B:2\")\nstrings = s.track(\"strings\", sf(\"violin\"), \"lead\", at=\"G4\")\nstrings.play(\"A\", \"[1 3] [5 3] [1 3] [5 3]\", art=\"spiccato\")\nstrings.play(\"B\", \"1 3 5 1' | 7 5 3 .\", art=\"martele\", dyn=\"f\")",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "sautille",
+  "名": "快跳弓和跳弓不是一回事",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic",
+   "film"
+  ],
+  "说明": "快跳弓 sautillé 弓毛几乎不离弦，靠弓杆自己颤，每秒八个音以上；跳弓 spiccato 是手控制的弹起落下，慢一些。",
+  "何时": "十六分音符快速同弓的无穷动用快跳弓；中速分明的颗粒用跳弓。",
+  "写法": "strings.play(\"A\", \"[1 1 2 2] [3 3 4 4] [5 5 4 4] [3 3 2 2]\", art=\"sautille\")\ns.tempo(\"A\", 132)",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "bow_tremolo",
+  "名": "弓震音",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "同一个音用弓尖快速来回，没有明确节拍；弱奏是雾，强奏是紧张。",
+  "何时": "营造悬念或强奏顶点；强奏不要连续二十秒以上，手臂会累。",
+  "写法": "strings.play(\"A\", \"5{tremolo} - - - | 6{tremolo} - - - | 6{tremolo} - - - | 5{tremolo} - - -\", dyn=\"pp<f\")",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "finger_tremolo",
+  "名": "指震音：两个音交替",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "同一根弦上两个相隔三度以上的音快速交替，弓平稳地拉。小提琴同弦不超过纯四度到五度；二度的交替叫颤音。",
+  "何时": "木管、弦乐弱奏的流动背景，德彪西常用。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\nstrings = s.track(\"strings\", sf(\"violin\"), \"lead\", at=\"G4\")\nstrings.play(\"A\", \"1{finger_tremolo 4} - - - | 2{finger_tremolo 3} - - -\", dyn=\"p\")",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "trill_def",
+  "名": "颤音只有上方二度",
+  "类": "规则",
+  "语汇": [
+   "*"
+  ],
+  "说明": "颤音是本音与上方小二度或大二度快速交替，默认取调内的上邻音。跨度更大就是指震音。",
+  "何时": "长音、终止前的属音；跨度不对的写成 finger_tremolo。",
+  "写法": "lead.play(\"A\", \"2{trill} - - [1 2] | 1 - - .\")",
+  "规则": [],
+  "源": "颤音定义"
+ },
+ {
+  "id": "harmonics_natural",
+  "名": "自然泛音：轻触空弦的等分点",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic",
+   "film",
+   "modal",
+   "chinese"
+  ],
+  "说明": "手指轻触空弦的 1/2、1/3、1/4、1/5 处，发出高八度、高十二度、高两个八度、高两个八度加大三度。写的是空弦音，partial=2..5。",
+  "何时": "要透明、遥远的一个长音；只能用空弦分音上有的音。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"vn\", sf(\"violin\"), \"lead\", at=\"G4\").play(\"A\", \"A4{harmonic 2} - - - | D4{harmonic 3} - - -\", dyn=\"p\")",
+  "规则": [],
+  "源": "en.wikipedia.org/wiki/String_harmonic"
+ },
+ {
+  "id": "harmonics_artificial",
+  "名": "人工泛音：食指按、小指触四度",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "食指按实一个音，小指轻触上方纯四度，发出高两个八度（partial=4）；触纯五度发高十二度（partial=3）。任何半音都能做。",
+  "何时": "小提琴、中提琴、大提琴拇指把位；慢，不宜快速走句。",
+  "写法": "s.track(\"vn\", sf(\"violin\"), \"lead\", at=\"G4\").play(\"A\", \"C5{harmonic 4} - - - | E5{harmonic 4} - - - | C5{harmonic 4} - - - | B4{harmonic 4} - - -\", dyn=\"p\")",
+  "规则": [],
+  "源": "en.wikipedia.org/wiki/String_harmonic"
+ },
+ {
+  "id": "contact_point",
+  "名": "近码、近指板、弓杆",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "近码 sul_pont 出玻璃般的高泛音；近指板 sul_tasto（flautando）像吹气；弓杆击弦 col_legno 是干木头声（多为敲，拖的极轻）。",
+  "何时": "换颜色等于换段落；一句里别超过两种。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C minor\", tempo=88, form=\"A:2 B:2\")\nstrings = s.track(\"strings\", sf(\"violin\"), \"lead\", at=\"G4\")\nstrings.play(\"A\", \"3{sul_pont} - - - | 2{sul_tasto} - - -\", dyn=\"p\")\nstrings.play(\"B\", \"[1 1] 1 [1 1] 1\", art=\"col_legno\")",
+  "规则": [
+   "art_impossible"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "sul_string",
+  "名": "指定在哪根弦上拉",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "sul G：高音也留在 G 弦上拉，声音厚、暗、有张力；同一个音在 E 弦上亮而薄。写 {string 4}，1 是最高的那根弦；胡琴写 {外弦} {内弦}。",
+  "何时": "浪漫派的宽广旋律，不超过 G 弦上十二度。",
+  "写法": "s = Song(\"例\", idiom=\"romantic\", key=\"C major\", tempo=66, form=\"A:2\")\nv = s.track(\"vn\", sf(\"violin\"), \"lead\", at=\"G3\")\nv.play(\"A\", \"C4 E4 G4 C5 | B4 A4 G4 -\", art=\"vib; string 4\", dyn=\"f\")",
+  "规则": [
+   "named_string"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "string_mute_time",
+  "名": "弦乐弱音器",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "弱音器夹在琴码上，声音变柔、发鼻音、像远处。装上或取下要三四秒。",
+  "何时": "整段弱奏用；要立刻变色就一半人先装好。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:4\")\nv = s.track(\"vn\", sf(\"violin\"), \"lead\", at=\"G4\")\nv.play(\"A\", \"5{mute} - 3{mute} - | 2{mute} - . . | . . . . | 5 - 3 1\", dyn=\"p\")          # 六拍休止约四秒，正好取下弱音器",
+  "规则": [
+   "mute_change"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "pizzicato",
+  "名": "拨奏与巴托克拨弦",
+  "类": "写法",
+  "语汇": [
+   "*"
+  ],
+  "说明": "手指拨弦：圆、短；余音低提约一秒半，小提约三分之一秒。snap_pizz 把弦扯起打在指板上，有爆响。",
+  "何时": "轻快低音、点缀；连续快拨：小提每秒八个、大提六个、低提五个以内。",
+  "写法": "strings.play(\"A\", \"1 3 5 3 | 6 3 1 . | 4 6 1' 6 | 5 2 7, .\", art=\"pizz\")\nstrings.play(\"B\", \"1{snap_pizz} . . .\", dyn=\"f\")",
+  "规则": [
+   "pizz_speed",
+   "pizz_arco"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "pizz_arco",
+  "名": "拨奏和弓奏之间要留空",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic",
+   "film",
+   "modal"
+  ],
+  "说明": "由弓奏换拨奏，手要腾开；由拨奏换弓奏，手要重新握好弓：留一个八分到四分休止。左手拨弦（帕格尼尼）除外。",
+  "何时": "声部里常见的办法是一半人拨、一半人拉。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"vn\", sf(\"violin\"), \"lead\", at=\"G4\").play(\"A\", \"C5{pizz} E5{pizz} G5{pizz} . | [. C5] D5 E5 -\")",
+  "规则": [
+   "pizz_arco"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "bow_length",
+  "名": "一弓能拉多久",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic",
+   "film"
+  ],
+  "说明": "中等力度约七秒，极弱约十二秒，极强约四秒；低音提琴打七五折，胡琴打八折。连线就是一弓。",
+  "何时": "连线按这个长度断；强奏的长音允许悄悄换弓。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\nstrings = s.track(\"strings\", sf(\"violin\"), \"lead\", at=\"G4\")\nstrings.play(\"A\", \"1~ 2~ 3~ 5 | 6~ 5~ 3 .\", dyn=\"f\")",
+  "规则": [
+   "bow_too_long"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "free_bowing",
+  "名": "一群人错开换弓、错开换气",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "ambient"
+  ],
+  "说明": "弦乐群、合唱、管乐声部有两人以上时，各自在不同的地方换弓换气，外面听不出断点。写 players 或用群体音源。",
+  "何时": "很长的持续和弦、铺底。",
+  "写法": "s.track(\"vns\", sf(\"string_ensemble\"), \"pad\", at=\"C4\").play(\"A\", \"(E4 G4 C5) - - - | - - - -\", dyn=\"p\")",
+  "规则": [
+   "breath_length",
+   "bow_too_long"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "thumb_position",
+  "名": "大提琴拇指把位与谱号",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "D4 以上左手拇指上指板当弦枕，音色紧而歌唱，到 C6 都能用。谱面随音区用低音、次中音、高音谱号。",
+  "何时": "大提琴独唱旋律 A3–A4 最动人；再高是激情。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"A minor\", tempo=88, form=\"A:2\")\ns.track(\"vc\", sf(\"cello\"), \"lead\", at=\"A3\").play(\"A\", \"A3 C4 E4 A4 | G4 - E4 -\", dyn=\"mf\")",
+  "规则": [
+   "instrument_high"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "position_shift",
+  "名": "快速句要少换把、少跨弦",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic",
+   "film"
+  ],
+  "说明": "连续两音若分在不相邻的弦上，连弓会带响中间的弦；大距离换把要时间。快速音型尽量在一个把位（四度框架）内、相邻弦上。",
+  "何时": "每秒八个音以上时检查；分解和弦按 G–D–A–E 顺序铺开最顺。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"G major\", tempo=88, form=\"A:1\")\nstrings = s.track(\"strings\", sf(\"violin\"), \"lead\", at=\"G4\")\nstrings.play(\"A\", \"[G3 D4 B4 G5] [B4 D4 G3 D4] [G3 E4 C5 G5] [C5 E4 G3 E4]\")",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "bass_doubles_cello",
+  "名": "低音提琴低八度叠大提琴",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "管弦乐低音常由大提琴奏实音、低音提琴同线条低八度。只有低音提琴时声音沉而不清。",
+  "何时": "强奏全奏必叠；弱奏只留大提琴更清楚。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\nm = P(\"C3 G2 A2 E2 | F2 C3 G2 -\")\ns.track(\"vc\", sf(\"cello\"), \"bass\", at=\"C2\").play(\"A\", m)\ns.track(\"cb\", sf(\"contrabass\"), \"bass\", at=\"C1\").play(\"A\", P(\"C2 G1 A1 E1 | F1 C2 G1 -\"))\ns.claim(\"double\", \"A\", \"vc\", \"cb\", -12)",
+  "规则": [
+   "low_interval"
+  ],
+  "源": "Adler；Rimsky-Korsakov《配器法原理》"
+ },
+ {
+  "id": "section_numbers",
+  "名": "两个人齐奏最难听",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "弦乐同一条线一个人清楚，三个人以上融合；两个人音准差一点就产生拍频。二重奏要分成两条旋律。",
+  "何时": "设 players 时用 1 或 3 以上。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"vns\", sf(\"violin\"), \"counter\", at=\"G4\", players=6).play(\"A\", \"1 3 5 3 | 6 - 5 -\")",
+  "规则": [
+   "section_of_two"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "pad_texture",
+  "名": "弦乐弱奏长和弦作底",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "弱奏分部的长和弦：低处疏、高处密，内声部少动，给旋律留出上方一个八度。圆号要进来时弦乐让出中音区。",
+  "何时": "独奏木管的伴奏；想要更薄就去掉低音提琴。",
+  "写法": "strings.play(\"A\", None)\ns.track(\"vns\", sf(\"string_ensemble\"), \"pad\", at=\"C3\").play(\"A\", \"(C3 G3 E4 C5) - - - | (A2 E3 C4 A4) - - -\", dyn=\"pp\")",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "flute_family",
+  "名": "长笛一族",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "modal",
+   "pop"
+  ],
+  "说明": "长笛 C4–D7：G4 以下轻而有气，A5 以上亮、穿透。短笛实音 D5–C8，写谱低八度，低八度几乎听不见。中音长笛 G3 起，厚而软。",
+  "何时": "旋律要出得来就写 A5 以上；低音区只配很薄的伴奏。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2 B:2\")\nlead = s.track(\"lead\", sf(\"flute\"), \"lead\", at=\"C5\")\nlead.play(\"A\", \"A5 C6 E6 C6 | D6 - A5 -\", dyn=\"f\")\nlead.play(\"B\", \"D4 E4 G4 A4 | E4 - - .\", dyn=\"p\")",
+  "规则": [
+   "register_buried",
+   "instrument_low"
+  ],
+  "源": "yue/instruments.py（orchestralibrary.com、香港中乐团音域表）；Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "oboe_family",
+  "名": "双簧管与英国管",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "双簧管 B♭3–A6，D4–D6 如歌；最低几个音粗响，压不弱；F6 以上紧。英国管实音 E3–A5（写谱高五度），中低音忧郁。",
+  "何时": "独奏旋律、田园与哀伤；弱起奏别放在最低四个半音。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"A minor\", tempo=88, form=\"A:2\")\ns.track(\"ob\", sf(\"oboe\"), \"lead\", at=\"D4\").play(\"A\", \"A4 - C5 [B4 A4] | G4 - E4 -\", dyn=\"mp\")",
+  "规则": [
+   "register_too_soft"
+  ],
+  "源": "yue/instruments.py（orchestralibrary.com、香港中乐团音域表）；Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "clarinet_registers",
+  "名": "单簧管的三个音区",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "jazz"
+  ],
+  "说明": "降 B 管实音 D3–B♭6：E4 以下芦笛区深而暗；F4–A♭4 喉音区空而弱；A4 以上明亮。A 管最低 C♯3。力度从极弱到极强最宽。",
+  "何时": "主旋律的长音避开喉音区；快速句别在 A♭4/A4 之间来回。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"D minor\", tempo=88, form=\"A:2\")\ns.track(\"cl\", sf(\"clarinet\"), \"lead\", at=\"D3\").play(\"A\", \"D3 F3 A3 D4 | C4 - A3 -\", dyn=\"p\")",
+  "规则": [],
+  "源": "yue/instruments.py（orchestralibrary.com、香港中乐团音域表）；Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "bass_clarinet",
+  "名": "低音单簧管",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "jazz"
+  ],
+  "说明": "实音 B♭1–F5，低音区黑、软、能极弱，常替大管或大提琴做弱奏低音。写谱高大九度（高音谱号）。",
+  "何时": "弱奏低音线、悬疑；音色由单簧管采样代替。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"D minor\", tempo=88, form=\"A:2\")\ns.track(\"bcl\", sf(\"bass_clarinet\"), \"counter\", at=\"B1\").play(\"A\", \"D2 - F2 - | A2 - D2 -\", dyn=\"pp\")",
+  "规则": [],
+  "源": "yue/instruments.py（orchestralibrary.com、香港中乐团音域表）"
+ },
+ {
+  "id": "bassoon_family",
+  "名": "大管与低音大管",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "大管 B♭1–D♯5：低音饱满但压不弱，中音 G2–G4 会唱也会俏皮，C5 以上紧张（《春之祭》开头）。低音大管实音低八度。",
+  "何时": "断奏低音、滑稽、与大提琴同度加厚。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"bn\", sf(\"bassoon\"), \"counter\", at=\"C3\").play(\"A\", \"[C3 .] [G2 .] [E3 .] [C3 .] | [F2 .] [A2 .] C3 -\", art=\"stacc\")",
+  "规则": [
+   "register_too_soft",
+   "tessitura"
+  ],
+  "源": "yue/instruments.py（orchestralibrary.com、香港中乐团音域表）；Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "tonguing",
+  "名": "单吐、双吐、三吐",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic",
+   "film"
+  ],
+  "说明": "每个不连的音都要用舌头断开。簧管单吐每秒约九个；长笛和铜管能双吐、三吐，约十三个。更快要写连线，两音一连最自然。",
+  "何时": "快速同音反复前先算每秒几个音。",
+  "写法": "lead.play(\"A\", \"[5 5 5 5] [6 6 6 6] [5 5 5 5] 3 | [1~ 2 3~ 5] [6~ 5 3~ 2] 1 .\")",
+  "规则": [
+   "tongue_speed"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "breath_plan",
+  "名": "一口气多长",
+  "类": "规则",
+  "语汇": [
+   "*"
+  ],
+  "说明": "中等力度：双簧管约二十秒，单簧管十六，圆号、萨克斯十四，小号、大管十二，长笛十，长号九，大号六；强奏打六五折，弱奏加四分之一。",
+  "何时": "每句末尾写 || 或休止；长过上限就两件接力。",
+  "写法": "lead.play(\"A\", \"1 2 3 5 | 6 - 5 [3 .] || 4 [3 2] 1 2 | 5 - - .\")",
+  "规则": [
+   "breath_length",
+   "breath_gap"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "wind_rest",
+  "名": "管乐要有休息",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "jazz",
+   "chinese"
+  ],
+  "说明": "嘴唇和气息都会累：每十六到二十四小节给两到四小节休止，铜管高音之后要更久。",
+  "何时": "写完一轨先看它连续吹了多久。",
+  "写法": "lead.play(\"A\", \"1 2 3 5 | 6 - 5 . | . . . . | . . . .\")",
+  "规则": [
+   "wind_no_rest"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "flutter",
+  "名": "花舌",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "chinese",
+   "jazz"
+  ],
+  "说明": "吹的同时打舌（R 音），声音每秒断续二十多次。长笛、铜管容易；双簧管、大管因簧片难做，用喉音代替。",
+  "何时": "焦躁、怒吼、弱奏时像寒战。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\nlead = s.track(\"lead\", sf(\"flute\"), \"lead\", at=\"C5\")\nlead.play(\"A\", \"5{flutter} - - . | 3 - 1 -\")",
+  "规则": [
+   "art_impossible"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "wind_vibrato",
+  "名": "谁揉谁不揉",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "长笛、双簧管、大管长音惯常带气颤音；单簧管和圆号在德奥、英美传统里吹直音。爵士和东欧派例外。",
+  "何时": "古典语汇别给单簧管、圆号写 vib；要统一的木管和弦也用直音。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"cl\", sf(\"clarinet\"), \"lead\", at=\"C4\").play(\"A\", \"5 - - - | 3 - - .\", art=\"novib\")",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "wind_pairing",
+  "名": "两支木管怎么叠",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "同族走三度、六度；异族有四种摆法：上下重叠、交错、一族夹住另一族、互相包住。双簧管最突出，放在上方或独立更清楚。",
+  "何时": "木管和弦要匀就交错；要清楚分层就重叠。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"f2\", sf(\"flute\"), \"counter\", at=\"C5\").play(\"A\", \"3 4 5 3 | 4 - 3 -\")\ns.track(\"cl2\", sf(\"clarinet\"), \"counter\", at=\"C4\").play(\"A\", \"1 2 3 1 | 2 - 1 -\")",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》；Rimsky-Korsakov《配器法原理》"
+ },
+ {
+  "id": "trill_fingerings",
+  "名": "有些木管颤音不好按",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "木管最低几个音的颤音往往要两个手指反向动：双簧管 B♭3–C4、大管低音区、单簧管 C♯4 一带跨键，快不起来。",
+  "何时": "低音区的颤音给弦乐，或改别的调。",
+  "写法": "",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "switch_break",
+  "名": "单簧管换区",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "jazz"
+  ],
+  "说明": "写谱 B♭4 到 B4（实音 A♭4–A4）要从几乎不按键变成全按：快速来回很难匀。",
+  "何时": "这两个音之间反复的音型移高或移低二度。",
+  "写法": "",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "double_instruments",
+  "名": "兼吹换乐器要时间",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "长笛手兼短笛、双簧管兼英国管、单簧管兼低音单簧管：换乐器至少留几小节，新乐器还要暖一暖。",
+  "何时": "同一名乐手的两条轨之间留十秒以上。",
+  "写法": "",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "horn",
+  "名": "圆号",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "实音 B1–F5，写谱高五度。中音区圆、厚，是木管与铜管之间的胶水。四支时一三吹高、二四吹低，和弦按一三二四交错写。",
+  "何时": "长音和声、号角、英雄旋律；弱奏低音快速音难。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:1\")\ns.track(\"hn1\", sf(\"french_horn\"), \"counter\", at=\"F3\").play(\"A\", \"C5 - B4 -\", dyn=\"p\")\ns.track(\"hn2\", sf(\"french_horn\"), \"counter\", at=\"F3\").play(\"A\", \"G4 - G4 -\", dyn=\"p\")\ns.track(\"hn3\", sf(\"french_horn\"), \"counter\", at=\"F3\").play(\"A\", \"E4 - D4 -\", dyn=\"p\")\ns.track(\"hn4\", sf(\"french_horn\"), \"counter\", at=\"F3\").play(\"A\", \"C4 - G3 -\", dyn=\"p\")",
+  "规则": [],
+  "源": "yue/instruments.py（orchestralibrary.com、香港中乐团音域表）；Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "horn_stopped",
+  "名": "圆号手塞与阻塞音",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "手塞满号口：声音又尖又远，带金属丝味；半塞只变闷。手随时能塞能放，不用换音时间。",
+  "何时": "突然的刺、远处的回声；写 {mute stopped}。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"hn\", sf(\"french_horn\"), \"counter\", at=\"F3\").play(\"A\", \"1{mute stopped; sfz} - . . | 1 - - -\")",
+  "规则": [
+   "mute_change"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "trumpet",
+  "名": "小号",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "jazz",
+   "pop"
+  ],
+  "说明": "降 B 小号实音 E3–C6，写谱高大二度。B♭3–G5 最好；A5 以上弱奏起音容易破；最低几个音松散。",
+  "何时": "号角、顶点的亮线；连续高音不超过半分钟。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"tp\", sf(\"trumpet\"), \"lead\", at=\"C5\").play(\"A\", \"[C5 C5 C5] E5 G5 - | [G5 E5] C5 - .\", dyn=\"f\")",
+  "规则": [
+   "register_too_soft",
+   "wind_no_rest"
+  ],
+  "源": "yue/instruments.py（orchestralibrary.com、香港中乐团音域表）"
+ },
+ {
+  "id": "brass_mutes",
+  "名": "铜管弱音器各是各的声音",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "jazz"
+  ],
+  "说明": "直式 straight 尖而薄；杯式 cup 圆而闷；哈蒙 harmon 只剩嗡嗡的一丝；皮碗 plunger 用手开合成哇音；桶式 bucket 柔。装卸约两秒。",
+  "何时": "想要远而尖选直式；爵士抒情选哈蒙。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"tp\", sf(\"trumpet\"), \"lead\", at=\"C5\").play(\"A\", \"5{mute harmon} - 3{mute harmon} 1{mute harmon} | 2{mute harmon} - - .\", dyn=\"mp\")",
+  "规则": [
+   "mute_change"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "trombone_slide",
+  "名": "长号七个把位",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "jazz"
+  ],
+  "说明": "拉管一格低半音，共七个把位，所以同一分音上最多滑一个增四度：F4→B3、B♭3→E3。把位一到六七之间来回很慢。",
+  "何时": "滑奏两端先查分音；快速句选把位近的音。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"Bb major\", tempo=88, form=\"A:2\")\ns.track(\"tb\", sf(\"trombone\"), \"lead\", at=\"C3\").play(\"A\", \"Bb3/ E3 - . | F3 - Bb3 -\")",
+  "规则": [
+   "trombone_gliss",
+   "trombone_slide_jump"
+  ],
+  "源": "en.wikipedia.org/wiki/Trombone"
+ },
+ {
+  "id": "trombone_low",
+  "名": "F 键与踏板音",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "jazz"
+  ],
+  "说明": "带 F 键的长号能吹 C2–E♭2（B1 缺），踏板音 B♭1–E1 松而响。低音长号常备，低音线到 C2。",
+  "何时": "低音长号写 bass_trombone；次中音长号只偶尔用。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C minor\", tempo=88, form=\"A:2\")\ns.track(\"btb\", sf(\"bass_trombone\"), \"counter\", at=\"C2\").play(\"A\", \"C2 - - - | Bb1 - C2 -\", dyn=\"f\")",
+  "规则": [
+   "instrument_low"
+  ],
+  "源": "en.wikipedia.org/wiki/Trombone"
+ },
+ {
+  "id": "tuba",
+  "名": "大号",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "实音 D1–F4，F1–B♭3 最稳。吃气多，一口气只有六秒左右；低音反应慢，断开的短音反而清楚。",
+  "何时": "给铜管和弦垫底，或低八度叠低音长号。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"tu\", sf(\"tuba\"), \"bass\", at=\"C2\").play(\"A\", \"C2 . G1 . | C2 - - .\", dyn=\"mf\")",
+  "规则": [
+   "breath_length",
+   "tongue_speed"
+  ],
+  "源": "yue/instruments.py（orchestralibrary.com、香港中乐团音域表）"
+ },
+ {
+  "id": "brass_weight",
+  "名": "铜管轻重比例",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "强奏时一支小号约等于一支长号，约等于两支圆号，约等于四支木管；弱奏时管乐大致等重。弦乐一个声部强奏约顶两支木管。",
+  "何时": "排铜管和弦：圆号两支顶一个音。",
+  "写法": "s.track(\"tps\", sf(\"trumpet\"), \"chords\", at=\"C4\", players=2).play(\"A\", \"(E5 G5) - - - | (F5 G5) - - -\", dyn=\"f\")\ns.track(\"hns\", sf(\"french_horn\"), \"chords\", at=\"C4\", players=4).play(\"A\", \"(G4 C5) - - - | (G4 B4) - - -\", dyn=\"f\")\ns.track(\"tbs\", sf(\"trombone\"), \"chords\", at=\"C3\", players=2).play(\"A\", \"(C3 G3) - - - | (G2 G3) - - -\", dyn=\"f\")",
+  "规则": [
+   "melody_buried"
+  ],
+  "源": "Rimsky-Korsakov《配器法原理》"
+ },
+ {
+  "id": "brass_voicing",
+  "名": "铜管和弦照着泛音列排",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "下疏上密：低音是八度、五度，往上才放三度。圆号填中间，小号在上，长号三支密集排在 C3 以上，大号独占最低。",
+  "何时": "强奏的块状和弦；三音给一两支就够。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:1\")\ns.track(\"tp\", sf(\"trumpet\"), \"chords\", at=\"C5\", players=3).play(\"A\", \"(G4 C5 E5) - - -\", dyn=\"f\")\ns.track(\"tb\", sf(\"trombone\"), \"chords\", at=\"C3\", players=3).play(\"A\", \"(C3 G3 E4) - - -\", dyn=\"f\")\ns.track(\"tu\", sf(\"tuba\"), \"bass\", at=\"C2\").play(\"A\", \"C2 - - -\", dyn=\"f\")",
+  "规则": [
+   "low_interval"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "horn_rip",
+  "名": "圆号上冲",
+  "类": "写法",
+  "语汇": [
+   "romantic",
+   "film"
+  ],
+  "说明": "沿泛音列飞快冲到目标音（C4 F4 A4 C5 E♭5 F5），不是音阶。记号 {rip}。",
+  "何时": "英雄主题的强拍前；强奏才有效。",
+  "写法": "s = Song(\"例\", idiom=\"romantic\", key=\"F major\", tempo=88, form=\"A:2\")\ns.track(\"hn\", sf(\"french_horn\"), \"lead\", at=\"F3\").play(\"A\", \"F5{rip} - - . | C5{rip} - - .\", dyn=\"f\")",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "brass_doubling_soft",
+  "名": "弱奏铜管叠木管",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "弱奏的圆号与大管、单簧管同度几乎融成一件乐器；小号弱奏与双簧管相近。强奏则铜管盖过木管。",
+  "何时": "想要无棱角的厚音色时用弱奏同度。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"hn\", sf(\"french_horn\"), \"counter\", at=\"F3\").play(\"A\", \"5, - 1 - | 4 - 3 -\", dyn=\"p\")\ns.track(\"bn\", sf(\"bassoon\"), \"counter\", at=\"F3\").play(\"A\", \"5, - 1 - | 4 - 3 -\", dyn=\"p\")\ns.claim(\"double\", \"A\", \"hn\", \"bn\", 0)",
+  "规则": [],
+  "源": "Rimsky-Korsakov《配器法原理》"
+ },
+ {
+  "id": "bigband_mutes",
+  "名": "大乐队的弱音器组",
+  "类": "写法",
+  "语汇": [
+   "jazz"
+  ],
+  "说明": "整组小号加杯式或桶式弱音器吹和声，长号用皮碗开合说话；与萨克斯组对答。",
+  "何时": "主歌背景、问答句；换音器要两小节。",
+  "写法": "s.track(\"tps\", sf(\"trumpet\"), \"chords\", at=\"C4\", players=4, voicing=\"close\").play(\"A\", \"x{mute cup} - . . | . x{mute cup} - .\")",
+  "规则": [
+   "mute_change"
+  ],
+  "源": "Nestico、Wright 编曲书惯例"
+ },
+ {
+  "id": "saxes",
+  "名": "萨克斯四件",
+  "类": "概念",
+  "语汇": [
+   "jazz",
+   "pop",
+   "film"
+  ],
+  "说明": "写谱音域都一样，实音：高音降 B 最低 A♭3，中音降 E 最低 D♭3，次中音降 B 最低 A♭2，上低音降 E 最低 D♭2（加键 C2）。低音区粗响。",
+  "何时": "旋律首选中音与次中音；弱奏避开最低四个音。",
+  "写法": "s.track(\"ts\", sf(\"tenor_sax\"), \"lead\", at=\"C3\").play(\"A\", \"5 6 1' - | [7 6] 5 3 -\", dyn=\"mf\")",
+  "规则": [],
+  "源": "yue/instruments.py（orchestralibrary.com、香港中乐团音域表）"
+ },
+ {
+  "id": "sax_soli",
+  "名": "萨克斯组：第二音降八度",
+  "类": "写法",
+  "语汇": [
+   "jazz"
+  ],
+  "说明": "五支萨克斯吹旋律齐奏和声：四音密集和弦，从上往下第二个音降八度（drop2），上低音叠旋律低八度。",
+  "何时": "快速独奏段；铜管休息或只点重音。",
+  "写法": "s = Song(\"例\", idiom=\"jazz\", key=\"C major\", tempo=120, form=\"A:2\"); s.chords(\"A\", \"Iadd6 | vi7\")\ns.track(\"四支\", sf(\"alto_sax\"), \"chords\", at=\"C4\", players=4).play(\"A\", \"(C4 G4 A4 E5)@1.5 (B3 F4 G#4 D5)@0.5 (A3 E4 G4 C5)@2 | (C4 G4 A4 E5) - - -\")\ns.track(\"上低音\", sf(\"baritone_sax\"), \"counter\", at=\"C4\").play(\"A\", \"E4@1.5 D4@0.5 C4@2 | E4 - - -\")",
+  "规则": [
+   "wind_poly"
+  ],
+  "源": "Nestico《The Complete Arranger》"
+ },
+ {
+  "id": "timpani",
+  "名": "定音鼓",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "有固定音高。五面鼓：32″ D2–A2，29″ F2–C3，26″ B♭2–F3，23″ D3–A3，20″ F3–C4。一面一次一个音，踏板换音约一秒，还能滑奏。",
+  "何时": "通常用主音、属音；换音前留两拍以上。",
+  "写法": "s.track(\"timp\", sf(\"timpani\"), \"perc\", at=\"C3\").play(\"A\", \"C3 G2 C3 G2 | C3{roll shape=cresc} - - -\", dyn=\"f\")",
+  "规则": [
+   "timpani_retune"
+  ],
+  "源": "en.wikipedia.org/wiki/Timpani"
+ },
+ {
+  "id": "rolls",
+  "名": "滚奏",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "定音鼓、小鼓、马林巴用两槌快速交替把点连成线，低音慢些、高音快些。滚奏能渐强渐弱，单击不能。",
+  "何时": "长音必须滚；用 shape=cresc 推向下一个强拍。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"mar\", sf(\"marimba\"), \"lead\", at=\"C3\").play(\"A\", \"1{roll} - - - | 5{roll shape=swell} - - -\")",
+  "规则": [
+   "mallet_long_note",
+   "art_impossible"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "sticks",
+  "名": "槌头决定音色",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "软槌出低频、起音圆；硬槌出高泛音、起音尖。定音鼓软槌默认，木槌极干；钟琴、木琴用硬槌才亮。",
+  "何时": "换槌要两秒以上；弱奏长滚用软槌。",
+  "写法": "",
+  "规则": [
+   "perc_change"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "mallet_family",
+  "名": "音板乐器各在哪个八度",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "jazz"
+  ],
+  "说明": "实音：马林巴 C2–C7，颤音琴 F3–F6，木琴 F4–C8（写谱低八度），钟琴 G5–C8（写谱低两个八度），钢片琴 C4–C8（写谱低八度，键盘弹）。",
+  "何时": "木琴只写短音；钟琴少量点亮高光。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2 B:2\")\ns.track(\"gl\", sf(\"glockenspiel\"), \"counter\", at=\"G5\").play(\"A\", \"1 . 5 . | 3 . 1 .\", dyn=\"p\")\ns.track(\"xy\", sf(\"xylophone\"), \"counter\", at=\"C5\").play(\"B\", \"[1 3 5 3] 1 . .\")",
+  "规则": [
+   "mallet_long_note"
+  ],
+  "源": "yue/instruments.py（orchestralibrary.com、香港中乐团音域表）"
+ },
+ {
+  "id": "four_mallets",
+  "名": "四槌",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "jazz"
+  ],
+  "说明": "一手两槌，每手跨小二度到八度左右，同时最多四个音；长和弦要两手交替滚。",
+  "何时": "颤音琴伴奏、马林巴和弦。",
+  "写法": "s.track(\"vb\", sf(\"vibraphone\"), \"chords\", at=\"F3\", pedal=\"chord\").play(\"A\", \"(C4 G4 B4 E5) - - - | (C4 G4 A4 E5) - - -\")",
+  "规则": [
+   "mallet_count"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "vibes_motor",
+  "名": "颤音琴的踏板与马达",
+  "类": "写法",
+  "语汇": [
+   "jazz",
+   "film"
+  ],
+  "说明": "踩踏板余音很长，换和弦要换踏板；马达转动产生每秒三到六次的音量起伏（不是音高）。",
+  "何时": "抒情和弦开马达；快速句关掉。",
+  "写法": "v = s.track(\"vb\", sf(\"vibraphone\"), \"chords\", at=\"F3\", pedal=\"chord\", fx=[E.tremolo(rate=4.5, depth=.35)])\nv.play(\"A\", \"x - - -\")",
+  "规则": [
+   "art_impossible"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "percussionists",
+  "名": "一名打击手拿几样",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "一条打击轨等于一个人：换乐器要时间，换槌两秒以上。锣、对镲、大鼓、三角铁各自占手。要同时响就分两条轨。",
+  "何时": "写完数一数每个时刻要几只手。",
+  "写法": "s.track(\"p1\", kit(\"orchestra\"), \"perc\").play(\"A\", {\"tamtam\": \"x . . .\", \"triangle\": \". . . x\"})",
+  "规则": [
+   "perc_change"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "cymbal_gong",
+  "名": "吊镲、对镲、大锣的余音",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "大锣要敲后近一秒才最响，余音十几秒；吊镲用软槌滚着渐强；要短就写 {choke} 手止。",
+  "何时": "高潮点前一小节滚镲；弱奏大锣做底色。",
+  "写法": "c = s.track(\"cym\", kit(\"orchestra\"), \"perc\"); c.play(\"A:4\", {\"crash\": \"x{roll shape=cresc} - - -\"}); c.play(\"B:1\", {\"crash\": \"X{choke 400} . . .\"})",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "perc_role",
+  "名": "打击乐只点重音",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "管弦乐里打击不跟旋律同节奏，只在句首、顶点、终止加一下；三角铁、镲一个乐段用一两次才有效果。",
+  "何时": "觉得不够响先加层次和音区，再加镲。",
+  "写法": "s.track(\"cym\", kit(\"orchestra\"), \"perc\").play(\"B:1\", {\"crash\": \"x . . .\"})",
+  "规则": [],
+  "源": "Rimsky-Korsakov《配器法原理》"
+ },
+ {
+  "id": "tubular_bells",
+  "名": "管钟",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "实音 C4–F5，槌敲管口，余音长，几个音叠在一起就浑。每拍最多一个音。",
+  "何时": "钟声、宗教、终止；要快就用钟琴。",
+  "写法": "s.track(\"tb\", sf(\"tubular_bells\"), \"perc\", at=\"C4\").play(\"A\", \"C5 - G4 - | E4 - C4 -\")",
+  "规则": [
+   "tubular_bells_speed"
+  ],
+  "源": "yue/instruments.py（orchestralibrary.com、香港中乐团音域表）"
+ },
+ {
+  "id": "bells_blur",
+  "名": "钢片琴、钟琴、八音盒的余音止不住",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "ambient"
+  ],
+  "说明": "敲下去就一直响到自己消失，相邻的二度会叠响。只作点缀：句尾、重复句的高八度。",
+  "何时": "慢速、和弦音为主；快速音阶改木琴。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"cel\", sf(\"celesta\"), \"counter\", at=\"C5\").play(\"A\", \"[. 5] 1' [. 3'] 1' | . . . .\", dyn=\"p\")",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "harp_pedals",
+  "名": "竖琴七个踏板",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "四十七根弦按 C D E F G A B 排，七个踏板各管一个字母的升、还原、降，全琴同变。左脚 D C B，右脚 E F G A，一脚一次一个。",
+  "何时": "写之前先列出七个音；半音多的段落交给别人。",
+  "写法": "s.track(\"hp\", sf(\"harp\"), \"arp\", at=\"C3\").play(\"A\", \"[C3 G3 C4 E4] [G4 C5 E5 G5] [E5 C5 G4 E4] C4\")",
+  "规则": [
+   "harp_pedals",
+   "harp_letter_clash"
+  ],
+  "源": "en.wikipedia.org/wiki/Pedal_harp"
+ },
+ {
+  "id": "harp_enharmonic",
+  "名": "竖琴用等音避开换踏板",
+  "类": "写法",
+  "语汇": [
+   "romantic",
+   "film"
+  ],
+  "说明": "同一个音常有两根弦可用（C♯=D♭），等音拼写能避开冲突，也能让两根弦快速交替同一个音。D、G、A 没有等音弦。",
+  "何时": "半音和弦、快速反复同音（bisbigliando）。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"Db major\", tempo=88, form=\"A:1\")\ns.track(\"hp\", sf(\"harp\"), \"arp\", at=\"C4\").play(\"A\", \"[Db4 C#4 Db4 C#4] [Ab4 G#4 Ab4 G#4] Db5 -\")\ns.allow(\"scale_tone_respelled\", \"A\", \"竖琴用 D 弦降半音与 C 弦升半音两根弦快速交替同一个音\")",
+  "规则": [
+   "harp_repeat",
+   "harp_letter_clash"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "harp_hands",
+  "名": "竖琴每手四指",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "小指不弹：一次最多八个音，每手跨到十度、十一度。和弦默认略微琶开，要齐弹须写明。",
+  "何时": "低音八度加右手三四个音最响亮。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"hp\", sf(\"harp\"), \"chords\", at=\"C3\").play(\"A\", \"(C2 C3 G3 E4 G4 C5){arp} - - - | (F2 F3 C4 A4 C5){arp} - - -\")",
+  "规则": [
+   "harp_hands"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "harp_gliss",
+  "名": "竖琴刮奏",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "七根弦先定好音再扫：自然音阶、减七和弦、全音、五声（靠等音重复）。没有半音阶刮奏。",
+  "何时": "推向强拍；一曲用两三次就够。",
+  "写法": "s.track(\"hp\", sf(\"harp\"), \"arp\", at=\"C4\").play(\"A:4\", \"1''{hua -24 700 mode=key} - - .\")",
+  "规则": [
+   "harp_gliss"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "harp_colors",
+  "名": "竖琴的近板、泛音、双手轮弹",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "近共鸣板拨（près de la table）硬而像吉他；泛音写谱低八度，只能一手一两个；双手轮流极弱地拨同一组音叫 bisbigliando。",
+  "何时": "弱奏的颜色；厚织体里听不见。",
+  "写法": "s.track(\"hp\", sf(\"harp\"), \"arp\", at=\"C4\").play(\"A\", \"1{harmonic} - 5{harmonic} - | (3 5 1'){tremolo} - - -\", dyn=\"p\")",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "piano_hands",
+  "名": "钢琴两只手的范围",
+  "类": "规则",
+  "语汇": [
+   "*"
+  ],
+  "说明": "每手五指，八度舒服，九度可以，大十度只有大手能按；两手合计十到十二个音。中间不要空得太远。",
+  "何时": "和弦跨度大时低音先弹、踩住踏板，或加 {arp}。",
+  "写法": "s = Song(\"例\", idiom=\"pop\", key=\"C major\", tempo=88, form=\"A:2\")\nkeys = s.track(\"keys\", sf(\"piano\"), \"chords\", at=\"F3\")\nkeys.play(\"A\", \"(C2 G2 E4 G4 C5) - - - | (A1 E2 C4 E4 A4) - - -\")",
+  "规则": [
+   "keyboard_hands",
+   "keyboard_tenths",
+   "keyboard_leap"
+  ],
+  "源": "钢琴写作惯例"
+ },
+ {
+  "id": "piano_pedals",
+  "名": "三个踏板",
+  "类": "写法",
+  "语汇": [
+   "*"
+  ],
+  "说明": "右踏板全部延音，换和弦要换；左踏板（una corda）变薄变柔；中踏板只留住踩下时按着的音。低音区多踩必浑。",
+  "何时": "写 pedal=\"chord\"；印象派可以有意混。",
+  "写法": "k2 = s.track(\"k2\", sf(\"piano\"), \"chords\", at=\"F3\", pedal=\"chord\"); k2.play(\"A\", \"h1 h3 h5 h3\"); keys.play(\"A\", None)",
+  "规则": [
+   "pedal_blur"
+  ],
+  "源": "钢琴踏板惯例"
+ },
+ {
+  "id": "piano_voicing_out",
+  "名": "让旋律音从和弦里出来",
+  "类": "写法",
+  "语汇": [
+   "*"
+  ],
+  "说明": "同一只手里旋律音重一些、伴奏音轻一些，低音次之。靠力度差，不靠提高整轨音量。",
+  "何时": "右手和弦带旋律时。",
+  "写法": "keys.play(\"A\", \"(E4{v .4} G4{v .4} C5{v .7}) - (F4{v .4} A4{v .4} D5{v .7}) -\")",
+  "规则": [],
+  "源": "钢琴演奏惯例"
+ },
+ {
+  "id": "piano_repeat",
+  "名": "钢琴快速反复",
+  "类": "规则",
+  "语汇": [
+   "*"
+  ],
+  "说明": "单键每秒最多约十三次，三音和弦约八次。更密的震荡用八度或三度交替的震音。",
+  "何时": "《魔王》式反复和弦每秒七八次已是极限。",
+  "写法": "keys.play(\"A\", \"[(C4 E4 G4)*3] [(C4 E4 G4)*3] [(C4 E4 G4)*3] (C4 E4 G4)\")",
+  "规则": [
+   "key_repeat"
+  ],
+  "源": "钢琴机械惯例"
+ },
+ {
+  "id": "piano_with_orch",
+  "名": "钢琴和乐队同音区时让位",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "pop",
+   "jazz"
+  ],
+  "说明": "钢琴与弦乐、木管在 C4–C5 都很密时互相遮盖：钢琴改到高八度、改分解，或停下。",
+  "何时": "有人声或独奏时，伴奏避开它的八度。",
+  "写法": "keys.play(\"A\", \"[. h5'] . [. h3'] .\", dyn=\"p\")",
+  "规则": [
+   "melody_buried"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "harpsichord",
+  "名": "羽管键琴靠时间说话",
+  "类": "规则",
+  "语汇": [
+   "counterpoint",
+   "classical"
+  ],
+  "说明": "拨弦键盘，按多重都一样响，松手就停。轻重靠音的长短、琶音、装饰音、加声部；写重音、渐强没有意义。",
+  "何时": "把重要的音略晚弹、前一个音断开。",
+  "写法": "h = s.track(\"cemb\", sf(\"harpsichord\"), \"chords\", at=\"C4\"); h.play(\"A\", \"(1 3 5 1'){arp} - 5{turn_up} - | 3{stacc} 1{stacc} 6, - | (4 6 1'){arp} - 6{turn_up} - | 4{stacc} 2{stacc} 7, -\"); keys.play(\"A\", None)",
+  "规则": [
+   "art_borrowed",
+   "art_impossible"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "organ_stops",
+  "名": "管风琴：层数、音栓、踏板",
+  "类": "写法",
+  "语汇": [
+   "counterpoint",
+   "classical",
+   "romantic"
+  ],
+  "说明": "力度靠加减音栓和换键盘：8 尺是本音，4 尺高八度，2 尺再高八度，2⅔ 尺高十二度，16 尺低八度。谱上永远写按下的键。踏板 C2–G4，双脚最多两个音。",
+  "何时": "换段加减音栓；踏板通常 16 8；不写 stops 时是采样自带的 16+8+4 全奏。",
+  "写法": "s = Song(\"例\", idiom=\"counterpoint\", key=\"C major\", tempo=88, form=\"A:2 B:2\")\no = s.track(\"手键盘\", sf(\"church_organ\"), \"chords\", at=\"C4\", stops=\"8 4\", player=\"管风琴\"); o.play(\"A\", \"(1 3 5) - (4, 6, 1) - | (5, 7, 2) - (1 3) -\"); o.play(\"B\", \"(1 3 5) - (4 6 1') - | (5 7 2') - (3 5 1') -\", stops=\"8 4 2 混合\")\np = s.track(\"踏板\", sf(\"church_organ\"), \"bass\", at=\"C2\", stops=\"16 8\", player=\"管风琴\"); p.play(\"A B\", \"C2 - F2 - | G2 - C2 -\")",
+  "规则": [
+   "organ_pedalboard",
+   "keyboard_hands",
+   "art_borrowed"
+  ],
+  "源": "en.wikipedia.org/wiki/Organ_stop"
+ },
+ {
+  "id": "hammond",
+  "名": "哈蒙德拉杆与旋转音箱",
+  "类": "写法",
+  "语汇": [
+   "jazz",
+   "blues",
+   "pop"
+  ],
+  "说明": "九根拉杆控制各倍音（16′ 5⅓′ 8′ 4′ …），左手低音、脚踏音量；旋转音箱慢转每秒约 0.7 圈、快转约 6.5 圈。",
+  "何时": "句尾由慢转切快转；手掌刮奏进重拍。",
+  "写法": "o = s.track(\"b3\", sf(\"hammond\"), \"chords\", at=\"F3\", fx=[E.tremolo(rate=at(\"A=.7 A:3=6.5\"), depth=.3)]); o.play(\"A\", \"x - - x{hua -12 300}\")",
+  "规则": [],
+  "源": "en.wikipedia.org/wiki/Hammond_organ"
+ },
+ {
+  "id": "bellows",
+  "名": "手风琴、班多钮、笙、口琴、风笛不靠换气",
+  "类": "规则",
+  "语汇": [
+   "modal",
+   "chinese",
+   "latin"
+  ],
+  "说明": "手风琴、班多钮靠风箱（推拉换向约六秒一次）；笙与口琴吸吹都响；风笛气囊不断，只能用装饰音分开同音。都不揉弦。",
+  "何时": "可以写很长的和弦；风笛同音之间加 {grace}。",
+  "写法": "s.track(\"acc\", sf(\"accordion\"), \"chords\", at=\"C4\").play(\"A\", \"x - - - | x - - -\")\nkeys.play(\"A\", None)",
+  "规则": [
+   "art_impossible"
+  ],
+  "源": "乐器构造"
+ },
+ {
+  "id": "guitar_tuning",
+  "名": "吉他定弦与写谱",
+  "类": "概念",
+  "语汇": [
+   "*"
+  ],
+  "说明": "空弦 E2 A2 D3 G3 B3 E4，写谱高八度。六根弦、四根手指，左手一把位跨四到五品。降弦、变调夹要写明。",
+  "何时": "写和弦前先想哪根弦、第几品。",
+  "写法": "s = Song(\"例\", idiom=\"pop\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"gt\", sf(\"steel_guitar\"), \"chords\", at=\"E2\").play(\"A\", \"(E2 B2 E3 G3 B3 E4){strum} - - - | (C3 E3 G3 C4 E4){strum} - - -\")",
+  "规则": [
+   "fretted_chord",
+   "instrument_low"
+  ],
+  "源": "en.wikipedia.org/wiki/Guitar_tunings"
+ },
+ {
+  "id": "guitar_voicings",
+  "名": "吉他和弦按得出的排法",
+  "类": "规则",
+  "语汇": [
+   "*"
+  ],
+  "说明": "密集四音和弦多半按不出：用开放把位、横按、drop2、drop3 或三音壳。五音可省，根音让给贝斯。",
+  "何时": "轨道写 voicing=\"drop2\" 或逐音手写。",
+  "写法": "s.track(\"gt\", sf(\"jazz_guitar\"), \"chords\", at=\"E3\", voicing=\"drop2\").play(\"A\", \"x - [. x] - | x - [. x] -\")\ns.chords(\"A\", \"Imaj7 | vi7 | IVmaj7 | V7\"); keys.play(\"A\", None)",
+  "规则": [
+   "fretted_chord"
+  ],
+  "源": "按标准定弦求解"
+ },
+ {
+  "id": "strumming",
+  "名": "扫弦",
+  "类": "写法",
+  "语汇": [
+   "*"
+  ],
+  "说明": "下扫从低音弦到高音弦，约三十到五十毫秒；上扫只带到高音三四根，更快更轻。中间不能夹着没按的弦。",
+  "何时": "民谣、流行伴奏；正拍下、反拍上。",
+  "写法": "s.track(\"gt\", sf(\"steel_guitar\"), \"chords\", at=\"E2\", voicing=\"open\").play(\"A\", \"x{strum down} [x{strum down} x{strum up}] [. x{strum up}] [x{strum down} x{strum up}]\")\nkeys.play(\"A\", None)",
+  "规则": [
+   "fretted_chord"
+  ],
+  "源": "吉他教学惯例"
+ },
+ {
+  "id": "fingerstyle",
+  "名": "分解指弹",
+  "类": "写法",
+  "语汇": [
+   "modal",
+   "pop",
+   "blues"
+  ],
+  "说明": "拇指管低音三根弦，食中无名指各管 G B E 弦。交替低音（Travis）：拇指每拍一下，高音落在反拍。",
+  "何时": "歌曲伴奏、独奏；低音别和贝斯轨撞。",
+  "写法": "s.track(\"gt\", sf(\"steel_guitar\"), \"arp\", at=\"E2\").play(\"A\", \"[C3 E4] [G3 C4] [E3 E4] [G3 C4] | [A2 E4] [E3 C4] [A2 E4] [E3 C4]\", art=\"let_ring(1)\")\nkeys.play(\"A\", None)",
+  "规则": [],
+  "源": "en.wikipedia.org/wiki/Fingerstyle_guitar"
+ },
+ {
+  "id": "hammer_pull",
+  "名": "击弦、勾弦、点弦",
+  "类": "写法",
+  "语汇": [
+   "pop",
+   "blues",
+   "jazz",
+   "modal"
+  ],
+  "说明": "左手直接敲出高音叫击弦 hammer，扯出低音叫勾弦 pull：只能在同一根弦、五个半音以内；更远用右手点弦 tap。",
+  "何时": "快速连奏句；第一音才拨。",
+  "写法": "s.track(\"gt\", sf(\"overdriven_guitar\"), \"lead\", at=\"E4\").play(\"A\", \"3{hammer -2} 5{pull 2} [6{hammer} 5{pull}] 3 | 2 - 1 -\")",
+  "规则": [],
+  "源": "吉他教学惯例"
+ },
+ {
+  "id": "pull_vs_pop",
+  "名": "“勾弦”有两个意思",
+  "类": "概念",
+  "语汇": [
+   "*"
+  ],
+  "说明": "吉他的勾弦是左手 pull-off，写 pull；贝斯的勾弦是右手把弦扯起弹回指板，写 pop。",
+  "何时": "看到中文谱里的“勾”先分清乐器。",
+  "写法": "b = s.track(\"eb\", sf(\"fingered_bass\"), \"bass\", at=\"E1\"); bass.play(\"A\", None)\nb.play(\"A\", \"[h1{slap} .] [. h8{pop}] [h1{slap} h1{dead}] [. h8{pop}]\")",
+  "规则": [],
+  "源": "吉他、贝斯教学通称"
+ },
+ {
+  "id": "bending",
+  "名": "推弦幅度",
+  "类": "规则",
+  "语汇": [
+   "blues",
+   "pop"
+  ],
+  "说明": "电吉他常推一到两个半音，细弦高把位能到四；木吉他两个，古典吉他一个；一二品最难推。低音贝斯一到两个。",
+  "何时": "蓝调的 b3→3、4→5、b7→1。",
+  "写法": "s.track(\"gt\", sf(\"overdriven_guitar\"), \"lead\", at=\"E4\").play(\"A\", \"4{bend 0 0 .3 1} - 5 - | b7{bend 2} - 5 -\")",
+  "规则": [
+   "bend_range"
+  ],
+  "源": "吉他教学惯例"
+ },
+ {
+  "id": "slides_dead",
+  "名": "滑弦、闷音、死音",
+  "类": "写法",
+  "语汇": [
+   "pop",
+   "blues"
+  ],
+  "说明": "滑弦手指按着弦走；手掌闷音 palm 贴在琴桥上，短而沉；死音 dead 左手松开只有“嚓”。",
+  "何时": "节奏吉他用闷音垫、放开的和弦打重音。",
+  "写法": "g = s.track(\"gt\", sf(\"distortion_guitar\"), \"chords\", at=\"E2\", voicing=\"power\"); g.play(\"A\", \"[x{palm} x{palm}] [x{palm} x{palm}] [x! x{palm}] [x{palm} x{dead}]\"); keys.play(\"A\", None)",
+  "规则": [],
+  "源": "吉他教学惯例"
+ },
+ {
+  "id": "bass_slap",
+  "名": "贝斯拍弦、勾弦、鬼音",
+  "类": "写法",
+  "语汇": [
+   "pop"
+  ],
+  "说明": "拇指拍低音弦 slap，食指勾高音弦 pop，常是八度关系；中间夹死音和鬼音。",
+  "何时": "放克；与底鼓、军鼓对齐。",
+  "写法": "b = s.track(\"eb\", sf(\"fingered_bass\"), \"bass\", at=\"E1\"); bass.play(\"A\", None)\nb.play(\"A\", \"[h1{slap} . h1{dead} h8{pop}] [. h1{ghost} h1{slap} .] [h1{slap} . . h8{pop}] [h1{ghost} h5{slap} . h8{pop}]\")",
+  "规则": [],
+  "源": "贝斯教学惯例"
+ },
+ {
+  "id": "bass_walk_range",
+  "名": "行走低音的音区",
+  "类": "规则",
+  "语汇": [
+   "jazz"
+  ],
+  "说明": "低音提琴走 E1–C4，一般在 E1–G3 内，每手把位跨大二度，快速大跳要换把，两小节内最好不跳过八度两次。",
+  "何时": "快速曲多级进、同把位琶音。",
+  "写法": "b = s.track(\"ub\", sf(\"contrabass\"), \"bass\", at=\"E1\", art=\"pizz\"); bass.play(\"A\", None)\nb.play(\"A\", \"h1 h3 h5 >bh1 | h1 h3 h5 >bh1 | h1 h3 h5 >bh1 | h1 h3 h5 h3\")",
+  "规则": [
+   "pizz_speed"
+  ],
+  "源": "en.wikipedia.org/wiki/Walking_bass"
+ },
+ {
+  "id": "restrike",
+  "名": "同一根弦再弹会止住前一个音",
+  "类": "概念",
+  "语汇": [
+   "*"
+  ],
+  "说明": "弹拨、竖琴、钢琴：再次拨同一根弦，前面的余音立刻断。想叠响就换另一根弦（或另一个八度）。",
+  "何时": "琶音 let_ring 时避免同音反复。",
+  "写法": "keys.play(\"A\", \"[h1 h3 h5 h8] [h3' h8 h5 h3]\", art=\"let_ring(1)\")",
+  "规则": [
+   "harp_repeat"
+  ],
+  "源": "乐器构造"
+ },
+ {
+  "id": "decay_long",
+  "名": "衰减乐器怎么写长音",
+  "类": "规则",
+  "语汇": [
+   "*"
+  ],
+  "说明": "钢琴、弹拨、打击一响就只会变弱：长音要用滚奏、震音、轮指、分解和弦来维持，或让弦乐、管乐垫一层。",
+  "何时": "想要渐强时先换手段，别写 swell。",
+  "写法": "keys.play(\"A\", None); strings.play(\"A\", \"h3{swell} - - - | h3{swell} - - -\")\ns.track(\"mar\", sf(\"marimba\"), \"chords\", at=\"C4\").play(\"A\", \"x{roll shape=swell} - - -\")",
+  "规则": [
+   "art_impossible",
+   "mallet_long_note"
+  ],
+  "源": "发声原理"
+ },
+ {
+  "id": "huqin",
+  "名": "胡琴族的定弦",
+  "类": "概念",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "二胡 D4 A4（音域 D4–A6，好音区到 D6），高胡 G4 D5，中胡 G3 D4，板胡、京胡随调。两根弦紧贴，弓夹在中间，一次只出一根。",
+  "何时": "旋律主力；写到 D4 以下就换中胡。",
+  "写法": "s.track(\"eh\", sf(\"erhu\"), \"lead\", at=\"D4\").play(\"A\", \"1 2/ 3 5 | 6{vib} - 5/ 3\")",
+  "规则": [
+   "instrument_low",
+   "huqin_double_stop"
+  ],
+  "源": "香港中乐团音域表；en.wikipedia.org/wiki/Erhu"
+ },
+ {
+  "id": "gehu",
+  "名": "革胡与低音革胡",
+  "类": "概念",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "民乐队的大提琴与低音提琴：革胡 C2 起，低音革胡 E1 起（写谱高八度）。定弦、写法照大提琴、低音提琴。",
+  "何时": "低音线、长音铺底。",
+  "写法": "g = s.track(\"gh\", sf(\"gehu\"), \"bass\", at=\"C2\"); g.play(\"A\", \"C2 - G2 - | A2 - C2 -\"); bass.play(\"A\", None)",
+  "规则": [],
+  "源": "香港中乐团音域表"
+ },
+ {
+  "id": "huqin_slides",
+  "名": "二胡的滑音与揉弦",
+  "类": "写法",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "上滑、下滑、垫指滑音把音连起来；揉弦约每秒五六次、比小提琴宽，乐句长音先直后揉；压揉只往上。哭腔 cry 用于句尾。",
+  "何时": "长音和音程跳进处；不要每个音都滑。",
+  "写法": "s.track(\"eh\", sf(\"erhu\"), \"lead\", at=\"D4\").play(\"A\", \"3{slide_in -2} - 5/ 1' | 6{vib} - 5{cry} -\", dyn=\"mf\")",
+  "规则": [],
+  "源": "《民族管弦乐法》"
+ },
+ {
+  "id": "pipa",
+  "名": "琵琶",
+  "类": "概念",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "定弦 A2 D3 E3 A3，音域 A2–E6。右手弹挑、轮指、扫拂、滚，左手推拉、吟、绞弦。长音只能靠轮指或滚。",
+  "何时": "文曲用推拉吟，武曲用扫拂；同时最多四个音。",
+  "写法": "s.track(\"pp\", sf(\"pipa\"), \"lead\", at=\"A3\").play(\"A\", \"5{lunzhi} - - - | [6 5 3 2] 1 5,{lunzhi} -\")",
+  "规则": [
+   "fretted_chord",
+   "roll_too_short"
+  ],
+  "源": "香港中乐团音域表；en.wikipedia.org/wiki/Pipa"
+ },
+ {
+  "id": "lunzhi",
+  "名": "轮指",
+  "类": "写法",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "五个指头依次弹出，大指收，一轮五声，每秒约两三轮。音长不到三分之一秒凑不满一轮。",
+  "何时": "长音、抒情句；与单音弹挑交替才有对比。",
+  "写法": "s.track(\"pp\", sf(\"pipa\"), \"lead\", at=\"A3\").play(\"A\", \"6{lunzhi} - 5{lunzhi} - | 3{lunzhi} - - .\", dyn=\"p<f\")",
+  "规则": [
+   "roll_too_short",
+   "art_borrowed"
+  ],
+  "源": "琵琶教材"
+ },
+ {
+  "id": "pipa_strums",
+  "名": "扫、拂、绞弦",
+  "类": "写法",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "扫由外往里、拂由里往外，四根弦一把带过，常一扫一拂连用；绞弦把两根弦绞在一起，发出鼓声。",
+  "何时": "武曲的刀枪声；放在强拍。",
+  "写法": "s.track(\"pp\", sf(\"pipa\"), \"lead\", at=\"A2\").play(\"A\", \"(A2 D3 E3 A3){strum down} (A2 D3 E3 A3){strum up} [5 6] 1'{bend 1} | (A2 D3 E3 A3){strum down} . 5 -\", dyn=\"f\")",
+  "规则": [
+   "fretted_chord"
+  ],
+  "源": "琵琶教材"
+ },
+ {
+  "id": "ruan_liuqin",
+  "名": "柳琴、阮、三弦",
+  "类": "概念",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "柳琴、小阮 G3 D4 G4 D5；中阮 G2 D3 G3 D4（写高八度）；大阮 D2 A2 D3 A3；三弦 G2 D3 G3，无品可滑。",
+  "何时": "柳琴高声部，中阮、大阮和声与低音；音量都偏小。",
+  "写法": "s = Song(\"例\", idiom=\"chinese\", key=\"G gong\", tempo=88, form=\"A:2\")\ns.track(\"zr\", sf(\"zhongruan\"), \"chords\", at=\"G2\").play(\"A\", \"(G2 D3 B3) . (G2 E3 C4) . | (D3 A3 F#4) . (G2 D3 B3) .\")",
+  "规则": [
+   "fretted_chord"
+  ],
+  "源": "香港中乐团音域表"
+ },
+ {
+  "id": "guzheng",
+  "名": "古筝",
+  "类": "概念",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "二十一弦 D2–D6，按五声定弦，D 宫为 D E F♯ A B。弦上没有的音靠左手按弦得到（升一到三个半音），慢才行。换调要移码。",
+  "何时": "先定调再写；段落间留十秒才能移码。",
+  "写法": "s.key(\"A\", \"D gong\"); keys.play(\"A\", None); bass.play(\"A\", None); drums.play(\"A\", None); lead.play(\"A\", None); s.chords(\"A\", \"I\")\ns.track(\"gz\", sf(\"guzheng\"), \"lead\", at=\"D4\").play(\"A\", \"1 2 3 5 | [6 5 3 2] 1 5, -\")",
+  "规则": [
+   "zither_offscale",
+   "zither_hands"
+  ],
+  "源": "en.wikipedia.org/wiki/Guzheng"
+ },
+ {
+  "id": "guzheng_right",
+  "名": "摇指、花指、刮奏",
+  "类": "写法",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "摇指大指来回托劈，把一个音连成线；花指是大指快速下行带过几根弦进到旋律音；刮奏大范围上下扫。都只扫得到定好的五声。",
+  "何时": "摇指用于歌唱性长音；花指装饰强拍。",
+  "写法": "s.key(\"A\", \"D gong\"); keys.play(\"A\", None); bass.play(\"A\", None); drums.play(\"A\", None); lead.play(\"A\", None); s.chords(\"A\", \"I\")\ns.track(\"gz\", sf(\"guzheng\"), \"lead\", at=\"D4\").play(\"A\", \"5{yaozhi} - - - | 3{hua 12 160} - 2 - | 1''{hua -24 700} - - -\")",
+  "规则": [
+   "art_borrowed"
+  ],
+  "源": "古筝教材"
+ },
+ {
+  "id": "guzheng_left",
+  "名": "按、滑、吟、揉",
+  "类": "写法",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "左手在码子左侧按弦：先弹后按是上滑，先按后放是下滑，来回是揉，细密的是吟。4 和 7 常按得偏低微升，正是风格所在。",
+  "何时": "右手弹完的余音里做。",
+  "写法": "s.key(\"A\", \"D gong\"); keys.play(\"A\", None); bass.play(\"A\", None); drums.play(\"A\", None); lead.play(\"A\", None); s.chords(\"A\", \"I\")\ns.track(\"gz\", sf(\"guzheng\"), \"lead\", at=\"D3\").play(\"A\", \"3{bend 0 0 .25 0 .45 1 1 1} - 5{release_bend 2} - | 2{yin} - 6{vib} -\")",
+  "规则": [
+   "bend_range"
+  ],
+  "源": "古筝教材"
+ },
+ {
+  "id": "guqin",
+  "名": "古琴的散、按、泛",
+  "类": "概念",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "七弦，常用定弦 C2 D2 F2 G2 A2 C3 D3。空弦叫散音，按弦叫按音，轻触徽位叫泛音：一首曲子常以泛音开头结尾。声音很小。",
+  "何时": "独奏或与箫；不与锣鼓、唢呐同响。",
+  "写法": "s.key(\"A\", \"F gong\"); keys.play(\"A\", None); bass.play(\"A\", None); drums.play(\"A\", None); lead.play(\"A\", None); s.chords(\"A\", \"I\"); s.tempo(\"A\", 54)\ns.track(\"qin\", sf(\"guqin\"), \"lead\", at=\"D3\").play(\"A\", \"1{harmonic} 5{harmonic} 1{harmonic} - | 5, - 1{slide_in -2} -\")",
+  "规则": [
+   "register_buried"
+  ],
+  "源": "en.wikipedia.org/wiki/Guqin"
+ },
+ {
+  "id": "guqin_ornaments",
+  "名": "吟猱绰注",
+  "类": "写法",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "绰由下滑入，注由上滑入；吟是小幅细密的摇，猱是大幅缓慢的摇。右手有撮（两弦齐拨）、滚拂（连扫数弦）、打圆、轮、锁。",
+  "何时": "先弹后动：余音里走手音。",
+  "写法": "s.key(\"A\", \"F gong\"); keys.play(\"A\", None); bass.play(\"A\", None); drums.play(\"A\", None); lead.play(\"A\", None); s.chords(\"A\", \"I\"); s.tempo(\"A\", 54)\ns.track(\"qin\", sf(\"guqin\"), \"lead\", at=\"D3\").play(\"A\", \"5{slide_in -2; yin} - 6{zhu 2} - | (1, 1){let_ring 4} - 5{nao} -\")",
+  "规则": [
+   "art_borrowed"
+  ],
+  "源": "古琴教材"
+ },
+ {
+  "id": "yangqin",
+  "名": "扬琴",
+  "类": "写法",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "两支竹槌，一次两个音；长音靠两竹轮流敲同音或八度（轮音）；弹轮让竹自己弹跳渐密。音域 G2 起，延音长，要踩制音。",
+  "何时": "快速分解和弦、八度衬托；密集和弦拆开写。",
+  "写法": "s.track(\"yq\", sf(\"yangqin\"), \"arp\", at=\"D4\").play(\"A\", \"[1 5 3 5] [1' 5 3 5] (5 5'){tremolo} - | [6 3 1 3] [6 3 1 3] (6 6'){tremolo} -\")",
+  "规则": [
+   "zither_hands"
+  ],
+  "源": "《民族管弦乐法》"
+ },
+ {
+  "id": "dizi",
+  "名": "曲笛、梆笛、新笛、箫",
+  "类": "概念",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "曲笛 C、D 调（筒音 G4、A4）婉转，梆笛 G 调（筒音 D5）清亮，写谱都低八度；新笛无膜、十二半音齐全；箫 D4 起，很轻。",
+  "何时": "南方丝竹用曲笛，北方用梆笛；快速半音给新笛。",
+  "写法": "s.key(\"A\", \"D gong\"); lead.play(\"A\", None); keys.play(\"A\", None); bass.play(\"A\", None); s.chords(\"A\", \"I\")\ns.track(\"dz\", sf(\"dizi\"), \"lead\", at=\"A4\").play(\"A\", \"5 6 1' - | [2' 1'] 6 5 -\")",
+  "规则": [
+   "dizi_chromatic",
+   "instrument_low"
+  ],
+  "源": "香港中乐团音域表"
+ },
+ {
+  "id": "dizi_ornaments",
+  "名": "笛子的叠、打、赠、历、剁、颤",
+  "类": "写法",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "叠音：先擦上方邻音；打音：先擦下方邻音，常隔开两个同音；赠音：音尾带一下；历音：一串快速级进冲入（写成短音）；剁音：短促有力的断奏。",
+  "何时": "南派多叠打颤，北派多剁滑花舌。",
+  "写法": "s.key(\"A\", \"D gong\"); lead.play(\"A\", None); keys.play(\"A\", None); bass.play(\"A\", None); s.chords(\"A\", \"I\")\ns.track(\"dz\", sf(\"dizi\"), \"lead\", at=\"A4\").play(\"A\", \"5{叠音} 5{打音} 6{zengyin} [. 5 6 1'] | 5{trill} - 3 2\")",
+  "规则": [],
+  "源": "笛子教材"
+ },
+ {
+  "id": "sheng",
+  "名": "笙与管",
+  "类": "概念",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "笙用簧管，吸吹都响，天生会和声：旋律音上加五度、八度最传统，四度也常用。高音笙约 G3–F♯6，另有中音、低音笙。管子音色悲壮。",
+  "何时": "乐队里的胶水；传统笙同时三四个音。",
+  "写法": "s.key(\"A\", \"G gong\"); keys.play(\"A\", None); bass.play(\"A\", None); lead.play(\"A\", None); drums.play(\"A\", None); s.chords(\"A\", \"I\")\ns.track(\"sh\", sf(\"sheng\"), \"chords\", at=\"G4\").play(\"A\", \"(1 5 1') - (2 6 2') - | (3 6 3') - (1 5 1') -\")",
+  "规则": [],
+  "源": "香港中乐团音域表"
+ },
+ {
+  "id": "suona",
+  "名": "唢呐按调选",
+  "类": "概念",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "小唢呐 D 调常用 A4–A6，中音 G 调低五度，还有加键唢呐。音量极大，压不弱；循环换气可连吹很久。",
+  "何时": "喜庆、送葬、战场；弱音乐器别同时奏旋律。",
+  "写法": "s.key(\"A\", \"D gong\"); lead.play(\"A\", None); keys.play(\"A\", None); bass.play(\"A\", None); s.chords(\"A\", \"I\")\ns.track(\"sn\", sf(\"suona\"), \"lead\", at=\"A4\").play(\"A\", \"5{slide_in -2} - 6 1' | 2'{vib} - 1' .\", dyn=\"f\")",
+  "规则": [
+   "register_too_soft",
+   "register_buried",
+   "breath_length"
+  ],
+  "源": "香港中乐团音域表"
+ },
+ {
+  "id": "cn_sections",
+  "名": "民乐四组的轻重",
+  "类": "规则",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "吹管最响（唢呐居首），打击其次，弹拨起音强但余音短，拉弦连绵而偏弱。弹拨的点配拉弦的线，正好互补。",
+  "何时": "旋律给弓弦加笛子，弹拨填密度；唢呐另起一段。",
+  "写法": "s.key(\"A\", \"D gong\"); lead.play(\"A\", None); keys.play(\"A\", None); bass.play(\"A\", None); s.chords(\"A\", \"I\")\ns.track(\"eh\", sf(\"erhu\"), \"lead\", at=\"D4\", players=6).play(\"A\", \"5 - 6 1' | 2' - 1' -\")\ns.track(\"zr\", sf(\"pipa\"), \"counter\", at=\"D3\").play(\"A\", \"[1 5 3 5] [1 5 3 5] [6, 3 1 3] [5, 2 1 2] | [1 5 3 5] [1 5 3 5] [1 5 3 5] 1\", dyn=\"mp\")",
+  "规则": [
+   "register_buried"
+  ],
+  "源": "《民族管弦乐法》"
+ },
+ {
+  "id": "cn_leader",
+  "名": "板鼓指挥全场",
+  "类": "概念",
+  "语汇": [
+   "chinese"
+  ],
+  "说明": "戏曲与丝竹合奏由板鼓（或板、碗铃）领起、领快、领停；其余乐器听它。换板式前由鼓给“底锣”提示。锣鼓经写法见 world 与 rhythm。",
+  "何时": "用锣鼓时先写鼓点，再写锣镲。",
+  "写法": "",
+  "规则": [],
+  "源": "《中国戏曲音乐》通行说法"
+ },
+ {
+  "id": "stand_ins",
+  "名": "有些乐器是替身音色",
+  "类": "判断",
+  "语汇": [
+   "*"
+  ],
+  "说明": "音源没有二胡、琵琶、古筝、笛、乌德、奈伊、坦布拉等真采样，用相近的乐器代替；音域、指法仍按本尊检查，验收单会写明。",
+  "何时": "对音色要求高的场合先告诉用户。",
+  "写法": "print(sf(\"erhu\").instr.standin); lead.play(\"A\", \"1 2 3 .\")",
+  "规则": [],
+  "源": "yue/instruments.py"
+ },
+ {
+  "id": "shakuhachi",
+  "名": "尺八",
+  "类": "概念",
+  "语汇": [
+   "japanese"
+  ],
+  "说明": "标准管长一尺八寸，筒音 D4；五个孔，靠抬头压头（甲、乙与 meri、kari）改音高约两个半音。一口气一句，气声是音色的一部分。",
+  "何时": "散板独奏；快速半音不适合。",
+  "写法": "s.key(\"A\", \"D miyako_bushi\"); keys.play(\"A\", None); bass.play(\"A\", None); drums.play(\"A\", None); lead.play(\"A\", None); s.chords(\"A\", \"I\"); s.tempo(\"A\", 50)\ns.track(\"sk\", sf(\"shakuhachi\"), \"lead\", at=\"D4\").play(\"A\", \"5{scoop} - 4{breathy} - | 1{vib} - - .\")",
+  "规则": [
+   "instrument_edge",
+   "breath_length"
+  ],
+  "源": "en.wikipedia.org/wiki/Shakuhachi"
+ },
+ {
+  "id": "mideast_instr",
+  "名": "乌德、卡农、奈伊",
+  "类": "概念",
+  "语汇": [
+   "maqam"
+  ],
+  "说明": "乌德无品，低音浑厚，能滑能微分音；卡农一弦一音，用小拨片换微分音；奈伊斜吹芦管，气声重。旋律齐奏、各自加花。",
+  "何时": "乌德低八度跟旋律，卡农快速轮奏填空。",
+  "写法": "s = Song(\"例\", idiom=\"maqam\", key=\"D rast\", tempo=54, form=\"A:2\")\ns.track(\"oud\", sf(\"oud\"), \"lead\", at=\"D3\").play(\"A\", \"1 2 3 4 | 5{tremolo} - 4 3\")",
+  "规则": [
+   "instrument_edge"
+  ],
+  "源": "en.wikipedia.org/wiki/Oud"
+ },
+ {
+  "id": "sitar_family",
+  "名": "西塔尔、萨朗吉、坦布拉",
+  "类": "概念",
+  "语汇": [
+   "raga"
+  ],
+  "说明": "西塔尔拉弦成滑（meend）最多约五度到七个半音；萨朗吉弓拉、指甲抵弦，最接近人声；坦布拉只奏空弦持续音。",
+  "何时": "旋律一件、持续音一件、鼓一件就够。",
+  "写法": "s = Song(\"例\", idiom=\"raga\", key=\"C yaman\", tempo=54, form=\"A:2\")\ns.track(\"sit\", sf(\"sitar\"), \"lead\", at=\"C4\").play(\"A\", \"5{meend -4} - 6 5 | 3{gamak} - 1 -\")",
+  "规则": [
+   "bend_range"
+  ],
+  "源": "en.wikipedia.org/wiki/Meend"
+ },
+ {
+  "id": "satb_ranges",
+  "名": "合唱四部的音域",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic",
+   "film"
+  ],
+  "说明": "舒服的范围：女高 C4–A5，女低 G3–D5，男高 C3–G4，男低 F2–C4；巴赫用到男低 D2–E4、女低 F3–E5。业余团各端再收一个全音。",
+  "何时": "整曲移调先看男低和女高两头。",
+  "写法": "lead.play(\"A\", None); keys.play(\"A\", None); bass.play(\"A\", None); drums.play(\"A\", None); s.chords(\"A\", \"I\")\ns.track(\"女高\", sf(\"choir_soprano\"), \"voice\", at=\"C5\").play(\"A\", \"C5 - D5 - | E5 - C5 -\")\ns.track(\"女低\", sf(\"choir_alto\"), \"voice\", at=\"G4\").play(\"A\", \"G4 - G4 - | G4 - E4 -\")\ns.track(\"男高\", sf(\"choir_tenor\"), \"voice\", at=\"C4\").play(\"A\", \"E4 - D4 - | C4 - G3 -\")\ns.track(\"男低\", sf(\"choir_bass\"), \"voice\", at=\"C3\").play(\"A\", \"C3 - B2 - | C3 - C3 -\")",
+  "规则": [
+   "choir_range",
+   "choir_range_edge"
+  ],
+  "源": "Kostka/Payne/Almén；Adler"
+ },
+ {
+  "id": "choir_layout",
+  "名": "合唱的声部间距",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint"
+  ],
+  "说明": "女高与女低、女低与男高各不超过一个八度；男高与男低可到十二度以上。上三部靠拢，低音独立，和弦才饱满。",
+  "何时": "开放排列用于强奏；弱奏用密集。",
+  "写法": "lead.play(\"A\", None); keys.play(\"A\", None); bass.play(\"A\", None); drums.play(\"A\", None); s.chords(\"A\", \"I\")\ns.track(\"S\", sf(\"choir_soprano\"), \"voice\", at=\"C5\").play(\"A\", \"G4 - F4 - | E4 - - -\")\ns.track(\"A\", sf(\"choir_alto\"), \"voice\", at=\"C4\").play(\"A\", \"E4 - D4 - | C4 - - -\")\ns.track(\"T\", sf(\"choir_tenor\"), \"voice\", at=\"C4\").play(\"A\", \"C4 - B3 - | G3 - - -\")\ns.track(\"B\", sf(\"choir_bass\"), \"voice\", at=\"C3\").play(\"A\", \"C3 - G2 - | C3 - - -\")",
+  "规则": [
+   "choir_spacing"
+  ],
+  "源": "Kostka/Payne/Almén"
+ },
+ {
+  "id": "choir_breath",
+  "名": "合唱错开换气",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic",
+   "film"
+  ],
+  "说明": "长音里同声部的人在不同时刻偷换气，听不出断。乐句之间仍要一起呼吸，那是音乐的一部分。",
+  "何时": "长过十秒的持续和弦写“错开换气”；句尾写 ||。",
+  "写法": "lead.play(\"A\", None); s.track(\"cho\", sf(\"choir_aahs\"), \"pad\", at=\"C4\").play(\"A\", \"x - - - | - - - -\", dyn=\"p\"); keys.play(\"A\", None)",
+  "规则": [
+   "breath_length"
+  ],
+  "源": "合唱写作惯例"
+ },
+ {
+  "id": "voice_types",
+  "名": "独唱六个声种",
+  "类": "概念",
+  "语汇": [
+   "*"
+  ],
+  "说明": "女高 C4–C6，女中 A3–A5，女低 F3–F5，男高 C3–C5，男中 G2–G4，男低 E2–E4。比合唱声部宽，但长时间停留仍在中间一个八度多。",
+  "何时": "写歌先问谁唱：sf(\"tenor_voice\") 按声种检查。",
+  "写法": "lead.play(\"A\", None)\ns.track(\"vox\", sf(\"tenor_voice\"), \"voice\", at=\"C3\").play(\"A\", \"G3 A3 C4 - | [D4 C4] A3 G3 -\")",
+  "规则": [
+   "instrument_edge"
+  ],
+  "源": "en.wikipedia.org/wiki/Voice_type"
+ },
+ {
+  "id": "passaggio",
+  "名": "换声区",
+  "类": "规则",
+  "语汇": [
+   "*"
+  ],
+  "说明": "真声往上走到换声点会“翻”：女声约 E5–F♯5 附近，男声约 D4–F♯4。这里的长音、强音、闭口元音难唱；a、o 类开口元音好唱。",
+  "何时": "副歌最高音放在换声点附近，用开口字。",
+  "写法": "lead.play(\"A\", None)\ns.track(\"vox\", sf(\"soprano_voice\"), \"voice\", at=\"C4\").play(\"A\", \"C5 D5 E5 - | [D5 C5] A4 G4 -\")",
+  "规则": [],
+  "源": "en.wikipedia.org/wiki/Passaggio"
+ },
+ {
+  "id": "solo_vs_choir",
+  "名": "同一个音区独唱与合唱不同",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic",
+   "film"
+  ],
+  "说明": "独唱能在 C6 或 E2 发光，合唱同音高会发紧发散；合唱弱奏高音难，独唱可以。合唱旋律要更窄、更级进。",
+  "何时": "把独唱线改合唱时整体降二到三度。",
+  "写法": "",
+  "规则": [
+   "choir_range_edge"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "transposing",
+  "名": "移调乐器的写谱",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "jazz"
+  ],
+  "说明": "写谱 = 实音加上：降 B 单簧管、小号 大二度；次中音萨、低音单簧管 大九度；圆号、英国管 纯五度；降 E 中音萨 大六度；上低音萨 大十三度。调号跟着变。",
+  "何时": "工具内部全写实音；导出分谱时自动移调。",
+  "写法": "s.track(\"cl\", sf(\"clarinet\"), \"lead\", at=\"C4\").play(\"A\", \"1 2 3 5 | 4 3 2 -\")",
+  "规则": [],
+  "源": "orchestralibrary.com；yue/instruments.py transpose"
+ },
+ {
+  "id": "octave_transposing",
+  "名": "高低八度记谱",
+  "类": "写法",
+  "语汇": [
+   "*"
+  ],
+  "说明": "写谱比实音高八度：吉他、贝斯、低音提琴、低音大管；低八度：短笛、木琴、钢片琴、梆笛曲笛；低两个八度：钟琴。",
+  "何时": "看别人的总谱时先换算；工具内仍写实音。",
+  "写法": "s.track(\"pic\", sf(\"piccolo\"), \"counter\", at=\"C6\").play(\"A\", \"1 3 5 3 | 6 - - . | 4 6 1' 6 | 5 - - .\")",
+  "规则": [],
+  "源": "yue/instruments.py transpose"
+ },
+ {
+  "id": "clefs",
+  "名": "谱号与加线",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "中提琴用中音谱号，大提、长号、大管高音区换次中音谱号，大提更高用高音谱号。连续三个音加线超过四条就该换谱号或写 8va。",
+  "何时": "导出分谱后检查高音区。",
+  "写法": "",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "perc_parts",
+  "名": "打击乐分谱按人写",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "定音鼓单独一人；其余打击按乐手而不是按乐器分谱，每人写清拿什么槌、何时换。无音高乐器用一线谱。",
+  "何时": "总谱里乐器多过三件时先排人手。",
+  "写法": "",
+  "规则": [
+   "perc_change"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "harp_diagram",
+  "名": "竖琴踏板图",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "开头和换踏板处写七个字母的位置，次序 D C B | E F G A，例如 C 小调：D♮ C♮ B♭ | E♭ F♮ G♮ A♭。",
+  "何时": "每次换音前一两拍写出要动的字母。",
+  "写法": "",
+  "规则": [
+   "harp_pedals"
+  ],
+  "源": "en.wikipedia.org/wiki/Pedal_harp"
+ },
+ {
+  "id": "three_layers",
+  "名": "前景、中景、背景",
+  "类": "规则",
+  "语汇": [
+   "*"
+  ],
+  "说明": "同时最多三层加低音：旋律最突出，副旋律填旋律的空，和声与节奏退后。每加一轨先说它属于哪层，说不出就不加。",
+  "何时": "三层在音区、节奏密度、音色里至少两样不同。",
+  "写法": "strings.play(\"A\", \". . . . | . [5 4] 3 2\", dyn=\"mp\"); keys.play(\"A\", \"x - - -\", dyn=\"p\")\ns.claim(\"layers\", \"A\", 3, 5)",
+  "规则": [
+   "melody_buried"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "register_plan",
+  "名": "音区分工",
+  "类": "规则",
+  "语汇": [
+   "*"
+  ],
+  "说明": "低音 E1–G2，低中音 C3–G3 只留一件，和声 C3–C5，旋律 A4–C6，再高只作闪光。人声在场时 A3–A5 归人声。",
+  "何时": "两件乐器打架先移八度，别先调音量。",
+  "写法": "strings.play(\"A\", \"1' - 7 - | 6 - 5 -\", dyn=\"p\"); lead.play(\"A\", None)\nlead.play(\"A\", \"3, 5, 6, 5, | 6, - 1 -\")",
+  "规则": [
+   "low_interval",
+   "melody_buried"
+  ],
+  "源": "Rimsky-Korsakov《配器法原理》"
+ },
+ {
+  "id": "low_interval_limits",
+  "名": "低音区音程下限",
+  "类": "规则",
+  "语汇": [
+   "*"
+  ],
+  "说明": "两音之间：小三度不低于 C3，大三度、纯四度不低于 B♭2，小六度 G2，六七度 F2，纯五度 B♭1，小二 E3，大二 E♭3。八度不限。单条旋律不受限。",
+  "何时": "低处只放根音、五度、八度；要沉重的轰鸣是有意的例外。",
+  "写法": "keys.play(\"A\", \"(C2 G2 E4 G4 C5) - - - | (A1 E2 C4 E4 A4) - - - | (F2 C3 A3 C4 F4) - - - | (G2 D3 B3 F4 G4) - - -\"); bass.play(\"A\", None)",
+  "规则": [
+   "low_interval"
+  ],
+  "源": "Pease & Pullig《Modern Jazz Voicings》；临界频带"
+ },
+ {
+  "id": "spacing",
+  "名": "下疏上密",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "counterpoint",
+   "romantic",
+   "film",
+   "pop",
+   "jazz"
+  ],
+  "说明": "像泛音列那样：低音间距八度、五度，中间四五度，上面三度。中部不要空出超过一个八度半的洞。",
+  "何时": "强奏全奏必查；空洞是有意的色彩时说明。",
+  "写法": "keys.play(\"A\", None); s.track(\"sp\", sf(\"string_ensemble\"), \"pad\", at=\"C3\", voicing=\"spread\").play(\"A\", \"x - - -\", dyn=\"mf\")",
+  "规则": [
+   "register_gap",
+   "low_interval"
+  ],
+  "源": "Rimsky-Korsakov《配器法原理》"
+ },
+ {
+  "id": "octave_doubling",
+  "名": "八度加倍比同度亮",
+  "类": "规则",
+  "语汇": [
+   "*"
+  ],
+  "说明": "旋律加高八度变亮、加低八度变厚；同度加倍只是变浑、变粗。最常见：短笛或长笛高八度、大提琴低八度。大三和弦的三音少在低音处加倍。",
+  "何时": "要旋律突出先加八度；弱奏时单件更有表情。",
+  "写法": "m = P(\"1 2 3 5 | 6 - 5 3\"); lead.play(\"A\", m)\ns.track(\"cl8\", sf(\"clarinet\"), \"counter\", at=\"C4\").play(\"A\", m, dyn=\"mp\")\ns.claim(\"double\", \"A\", \"lead\", \"cl8\", -12)",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》；Rimsky-Korsakov《配器法原理》"
+ },
+ {
+  "id": "mixed_unison",
+  "名": "异族同度的颜色",
+  "类": "判断",
+  "语汇": [
+   "romantic",
+   "film"
+  ],
+  "说明": "两族同度得到第三种颜色：长笛加小提更柔，双簧加小提更尖，单簧加中提更暗，大管加大提更实。三族以上同度就灰了，个性互相抵消。",
+  "何时": "句尾、强调句加一层；全曲不变就没有对比。",
+  "写法": "m = P(\"1 2 3 5 | 6 - 5 3\"); lead.play(\"A\", m); strings.play(\"A\", None)\ns.track(\"vnu\", sf(\"violin\"), \"counter\", at=\"C5\").play(\"A\", m, dyn=\"mp\")\ns.claim(\"double\", \"A\", \"lead\", \"vnu\", 0)",
+  "规则": [],
+  "源": "Rimsky-Korsakov《配器法原理》"
+ },
+ {
+  "id": "family_chords",
+  "名": "和弦放在同一族里最匀",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "把和弦完整放在一个族，音色最均匀；分给几族时每族各自尽量完整，三音、七音不要只落在最弱的乐器上。",
+  "何时": "合成感：木管一套、铜管一套、弦乐一套互相叠。",
+  "写法": "keys.play(\"A\", None)\ns.track(\"ob\", sf(\"oboe\"), \"counter\", at=\"C5\").play(\"A\", \"5 - 6 - | 6 - 5 -\", dyn=\"mp\")\ns.track(\"cl\", sf(\"clarinet\"), \"counter\", at=\"C4\").play(\"A\", \"3' - 3' - | 4' - 4' -\", dyn=\"mp\")\ns.track(\"bn\", sf(\"bassoon\"), \"counter\", at=\"C3\").play(\"A\", \"1' - 1' - | 1' - 7 -\", dyn=\"mp\")",
+  "规则": [],
+  "源": "Rimsky-Korsakov《配器法原理》"
+ },
+ {
+  "id": "glue",
+  "名": "圆号与单簧管当胶水",
+  "类": "判断",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "中音区的弱奏圆号、单簧管、中提琴没有棱角，能把上下两头粘起来。它们停下，织体立刻变透明。",
+  "何时": "觉得上下脱节时先补这一层，别加音量。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:2\")\ns.track(\"hn\", sf(\"french_horn\"), \"counter\", at=\"F3\").play(\"A\", \"5, - 6, - | 6, - 5, -\", dyn=\"p\")",
+  "规则": [
+   "register_gap"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "orch_crescendo",
+  "名": "配器渐强",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "想变响：先扩音区，再加层，再加力度，最后才推音量。变弱反过来，先减层。每次只加一样，听得出台阶。",
+  "何时": "通向高潮的八到十六小节。",
+  "写法": "keys.play(\"A:1-2\", None); bass.play(\"A:1-2\", None); drums.play(\"A\", None)\nstrings.play(\"A:3-4\", P(\"1 2 3 5 | 6 - 5 3\").oct(1)); s.level(\"A\", \"p<f\")",
+  "规则": [
+   "tutti_fatigue"
+  ],
+  "源": "Rimsky-Korsakov《配器法原理》；Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "tutti_economy",
+  "名": "全奏要省着用",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "chinese"
+  ],
+  "说明": "全奏只留给两三个地方；其余时间三分之一到一半的乐器在休息。连续全奏一分钟，耳朵就不觉得响了。",
+  "何时": "高潮前一两拍先抽空，反差比加人更有效。",
+  "写法": "s.claim(\"layers\", \"A\", 2, 5); keys.play(\"A:4\", \"x . . .\"); drums.play(\"A:4\", None)",
+  "规则": [
+   "tutti_fatigue"
+  ],
+  "源": "Rimsky-Korsakov《配器法原理》"
+ },
+ {
+  "id": "handoff",
+  "名": "旋律接力",
+  "类": "写法",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "换乐器时后一件在前一件的末音上接进来，至少重叠一个音，接口同音或级进。直接断开再换人会露缝。",
+  "何时": "旋律超出一件乐器的音区或气息时。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"C major\", tempo=88, form=\"A:3\")\ns.track(\"cl\", sf(\"clarinet\"), \"lead\", at=\"C4\").play(\"A\", \"1 2 3 5 | 1' . . .\")\ns.track(\"fl\", sf(\"flute\"), \"lead\", at=\"C5\").play(\"A\", \". . . . | 1 2 3 5 | 6 - 5 -\")\ns.claim(\"handoff\", \"A:1-2\", \"cl\", \"fl\")",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "klangfarben",
+  "名": "音色旋律",
+  "类": "写法",
+  "语汇": [
+   "atonal",
+   "film"
+  ],
+  "说明": "音高不动或慢动，让颜色一拍一拍换乐器，每件淡入淡出、互相重叠。",
+  "何时": "静止段落、过渡；每件只给一两个音。",
+  "写法": "lead.play(\"A\", None); keys.play(\"A\", None)\nfor i, n in enumerate((\"flute\", \"clarinet\", \"french_horn\", \"oboe\")):\n    g = [\".\"] * 4; g[i] = \"5{swell}\"; s.track(\"kf_\" + n, sf(n), \"counter\", at=\"C4\").play(\"A\", \" \".join(g), dyn=\"p\")",
+  "规则": [],
+  "源": "Schoenberg《五首管弦乐曲》op.16 no.3"
+ },
+ {
+  "id": "contrast_sections",
+  "名": "段落换配器",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "pop"
+  ],
+  "说明": "再现同一旋律时至少换一样：换独奏乐器、换音区、换伴奏织体、换弓法。对比由大到小：族 > 音区 > 奏法 > 力度。",
+  "何时": "第二次出现的主题；副歌与主歌之间。",
+  "写法": "lead.play(\"A\", \"1 2 3 5 | 6 - 5 3 | 4 [3 2] 1 2 | 5 - - .\"); lead.play(\"B\", None)\nstrings.play(\"B\", \"1 2 3 5 | 6 - 5 3 | 4 [3 2] 1 2 | 5 - - .\", dyn=\"f\")",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "film_layers",
+  "名": "电影配器的三层",
+  "类": "写法",
+  "语汇": [
+   "film"
+  ],
+  "说明": "短弦或拨弦作十六分节奏层，长弦和圆号唱旋律，低铜管与大鼓只打重音。节奏层力度低一档。",
+  "何时": "追逐、出发、揭示；低音长音放在重音下。",
+  "写法": "strings.play(\"A\", \"[1 1 5 1] [1 1 5 1] [1 1 6 1] [1 1 5 1]\", art=\"spiccato\", dyn=\"mp\"); lead.play(\"A\", None); keys.play(\"A\", None)\ns.track(\"hns\", sf(\"french_horn\"), \"lead\", at=\"F3\", players=4).play(\"A\", \"1 - 5 - | 4 - 3 -\", dyn=\"f\")\ns.track(\"tbs\", sf(\"trombone\"), \"chords\", at=\"C3\", players=3).play(\"A\", \"(C3 G3)! . . . | (F2 C3)! . . .\", dyn=\"f\")",
+  "规则": [
+   "melody_buried"
+  ],
+  "源": "电影配乐惯例"
+ },
+ {
+  "id": "heterophony_double",
+  "名": "支声加倍",
+  "类": "写法",
+  "语汇": [
+   "chinese",
+   "maqam",
+   "japanese"
+  ],
+  "说明": "几件乐器同奏一条旋律，各按自己的习惯加花或减字：骨干音对齐，中间不同。比整齐的同度更有生气。",
+  "何时": "丝竹、阿拉伯合奏；强拍的音要一致。",
+  "写法": "s.key(\"A\", \"D gong\"); lead.play(\"A\", None); keys.play(\"A\", None); bass.play(\"A\", None); drums.play(\"A\", None); s.chords(\"A\", \"I\")\ns.track(\"dz\", sf(\"dizi\"), \"lead\", at=\"A4\").play(\"A\", \"[1 2] 3 5 6 | 5 [3 2] 1 -\")\ns.track(\"eh\", sf(\"erhu\"), \"counter\", at=\"D4\").play(\"A\", \"1 3 5 [6 5] | 5 3/ 1 -\")\ns.claim(\"zhisheng\", \"A\", \"dz+eh\")",
+  "规则": [],
+  "源": "江南丝竹合奏惯例"
+ },
+ {
+  "id": "synth_free",
+  "名": "合成音色不受人体限制",
+  "类": "判断",
+  "语汇": [
+   "*"
+  ],
+  "说明": "合成器没有手、气、弦，可任意长、任意密、任意宽。但模仿真乐器时，违反它的限制就会听着假。",
+  "何时": "整轨当采样素材用时写 idiom=\"electronic\"，可奏性规则不再管它。",
+  "写法": "s.track(\"pad2\", synth(\"pad_warm\"), \"pad\", at=\"C3\").play(\"A\", \"x - - -\", dyn=\"p\")",
+  "规则": [],
+  "源": "发声原理"
+ },
+ {
+  "id": "range_check",
+  "名": "选乐器先看表",
+  "类": "写法",
+  "语汇": [
+   "*"
+  ],
+  "说明": "instr(\"名字\") 给出实音音域、好音区、空弦、一口气秒数、能否持续与揉弦。中文名、别名都认。极限音只给有把握的独奏者。",
+  "何时": "动笔前先查；旋律的中位音应落在好音区里。",
+  "写法": "s.track(\"ob\", sf(\"oboe\"), \"lead\", at=\"D4\").play(\"A\", \"5 6 1' 3' | 2' - 1' 6\")",
+  "规则": [
+   "instrument_low",
+   "instrument_high",
+   "instrument_edge",
+   "tessitura"
+  ],
+  "源": "yue/instruments.py（orchestralibrary.com、香港中乐团音域表）"
+ },
+ {
+  "id": "wind_attack",
+  "名": "各族起音快慢不同",
+  "类": "概念",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film"
+  ],
+  "说明": "打击、弹拨立刻响；木管、铜管约二三十到五十毫秒；弦乐长弓、弱奏圆号近百毫秒。想齐，慢起音的要早一点进来。",
+  "何时": "混合重音加一下拨弦或打击，起音就清楚。",
+  "写法": "strings.play(\"A\", \"3{late -40} - - - | 3{late -40} - - - | 1'{late -40} - - - | 7{late -40} - - -\", dyn=\"p\"); keys.play(\"A\", \"x - - -\")",
+  "规则": [],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "baroque_trill",
+  "名": "巴洛克颤音从上方音起",
+  "类": "规则",
+  "语汇": [
+   "counterpoint"
+  ],
+  "说明": "终止处属音上的长颤音从上邻音开始，那个倚音落在拍上；末尾常接下邻回音再到主音。古典后期以后渐渐改从本音起。",
+  "何时": "巴赫、亨德尔、斯卡拉蒂风格的终止。",
+  "写法": "s.chords(\"A\", \"I | IV | V | I\")\nlead.play(\"A\", \"1 2 3 5 | 4 6 5 4 | 2{trill start=upper} - - [1 2] | 1 - - .\")",
+  "规则": [
+   "baroque_trill_start"
+  ],
+  "源": "C. P. E. Bach《试论》"
+ },
+ {
+  "id": "glissando_rules",
+  "名": "谁能滑、滑多远",
+  "类": "规则",
+  "语汇": [
+   "*"
+  ],
+  "说明": "弓弦、无品乐器、人声想滑就滑；长号最多增四度；铜管半按活塞与单簧管约二到五个半音；长笛、双簧管、大管只能一两个；键盘、竖琴、音板是一级一级地刮。",
+  "何时": "写 / 之前看 instr(名字).slide。",
+  "写法": "strings.play(\"A\", \"3 5/ 1' - | 6 - 5 .\")",
+  "规则": [
+   "trombone_gliss",
+   "wind_portamento",
+   "art_impossible",
+   "harp_gliss"
+  ],
+  "源": "Adler《The Study of Orchestration》"
+ },
+ {
+  "id": "hand_drums",
+  "名": "手鼓的低、中、高",
+  "类": "概念",
+  "语汇": [
+   "latin",
+   "african",
+   "maqam"
+  ],
+  "说明": "手鼓靠击打位置出三种声：鼓心低音，鼓边开音，拍击（slap）尖而干。两只手轮流，低音给强手。细节见 rhythm。",
+  "何时": "一条手鼓轨等于一个人两只手。",
+  "写法": "s.track(\"dj\", kit(\"std\"), \"perc\").play(\"A\", {\"djembe_bass\": \"x . . .\", \"djembe_tone\": \". [x x] . x\", \"djembe_slap\": \". . x .\"})",
+  "规则": [],
+  "源": "en.wikipedia.org/wiki/Djembe"
+ },
+ {
+  "id": "big_drums",
+  "名": "太鼓组",
+  "类": "写法",
+  "语汇": [
+   "japanese",
+   "film"
+  ],
+  "说明": "大鼓少打、中鼓给型、小鼓（締太鼓）保持十六分。多人齐奏起点错开十几毫秒才像一群人，写 players。",
+  "何时": "强拍齐击，段尾滚奏渐强。",
+  "写法": "t = s.track(\"tk\", kit(\"std\"), \"perc\", players=4); t.play(\"A\", {\"odaiko\": \"X . . x\", \"taiko\": \"x [. x] x x\", \"shime\": \"x*16\"}); drums.play(\"A\", None)",
+  "规则": [],
+  "源": "en.wikipedia.org/wiki/Taiko"
+ },
+ {
+  "id": "one_player",
+  "名": "几条轨是一个人奏的",
+  "类": "写法",
+  "语汇": [
+   "*"
+  ],
+  "说明": "钢琴两手、吉他低音与旋律、西塔尔旋律弦与 chikari、一名鼓手的几组，常要拆成几轨写。各轨写同一个 player，规则就合起来查两只手、四根弦、一支拨子，同一个键也不会响两遍。",
+  "何时": "一件乐器写成两轨以上就写；两架琴各写不同的名字。人数齐奏是 players=，别混。",
+  "写法": "s = Song(\"例\", idiom=\"romantic\", key=\"C major\", tempo=72, form=\"A:2\")\ns.track(\"rh\", sf(\"piano\"), \"lead\", at=\"C5\", player=\"钢琴\").play(\"A\", \"3 - 4 5 | 5 - 3 -\")\ns.track(\"lh\", sf(\"piano\"), \"bass\", at=\"C2\", player=\"钢琴\").play(\"A\", \"1 5 3' 5 | 1 5 3' 5\")\ns.track(\"vn\", sf(\"violin\"), \"counter\", at=\"C5\").play(\"A\", \"5 - 6 7 | 1' - - -\")",
+  "规则": [
+   "keyboard_hands",
+   "keyboard_split",
+   "same_key_twice",
+   "player_busy"
+  ],
+  "源": "钢琴写作惯例；Adler"
+ },
+ {
+  "id": "fast_leaps",
+  "名": "快速大跳先想左手在哪",
+  "类": "规则",
+  "语汇": [
+   "classical",
+   "romantic",
+   "film",
+   "raga",
+   "jazz"
+  ],
+  "说明": "弓弦、品弦一把能按约四到五度宽。每秒六个音以上时，高低两层要么落在一个把位里，要么让一层是空弦；隔着弦来回跳，弓和拨子都要越过中间那根。",
+  "何时": "写分解大跳、低音踏板音型时；小提琴低层用 G3、D4、A4 空弦最省事。",
+  "写法": "s = Song(\"例\", idiom=\"classical\", key=\"G major\", tempo=120, form=\"A:1\")\ns.track(\"vn\", sf(\"violin\"), \"lead\").play(\"A\", \"[D4 B4 D4 C5] [D4 B4 D4 A4] [G3 D4 B4 D4] G4\")",
+  "规则": [
+   "shift_too_fast",
+   "bow_skips_string"
+  ],
+  "源": "Adler；按定弦、弦长求解"
+ },
+ {
+  "id": "sitar_right_hand",
+  "名": "西塔尔的右手只有一支拨子",
+  "类": "写法",
+  "语汇": [
+   "raga"
+  ],
+  "说明": "旋律弦与主音弦（chikari）由同一支 mizrab 轮流拨。密集段里旋律起音的那一下，chikari 必须空着；只有落点上才连扫两处。",
+  "何时": "jhala：旋律一下、chikari 三下，写成 [1 . . .] 对 [. x x x]。",
+  "写法": "s = Song(\"例\", idiom=\"raga\", key=\"D raga yaman\", tempo=100, form=\"A:2\")\ns.track(\"sitar\", sf(\"sitar\"), \"lead\", at=\"D3\", player=\"西塔尔\").play(\"A\", \"3 4 5 4 | 3 2 1 -\")\ns.track(\"chikari\", sf(\"sitar\"), \"arp\", at=\"D4\", player=\"西塔尔\").play(\"A\", \"[. 1 1 1] [. 1 1 1] [. 1 1 1] [. 1 1 1]\", dyn=\"p\")",
+  "规则": [
+   "one_plectrum",
+   "shift_too_fast"
+  ],
+  "源": "西塔尔构造与 jhala 通行奏法"
+ }
+]
